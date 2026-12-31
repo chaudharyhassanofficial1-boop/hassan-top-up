@@ -77,9 +77,7 @@ inputmode="numeric" required>
 <option>JazzCash</option>
 <option>Bank Transfer</option>
 </select>
-<button class="green" type="submit">
-ORDER ON WHATSAPP
-</button>
+<button class="green" type="submit">ORDER ON WHATSAPP</button>
 </form>
 </div>
 </section>
@@ -87,9 +85,11 @@ ORDER ON WHATSAPP
 <section id="login" class="hidden">
 <div class="panel order">
 <h2>🔐 ADMIN LOGIN</h2>
-<input id="adminEmail" type="email" placeholder="Admin Email">
-<input id="adminPass" type="password" placeholder="Password">
-<button onclick="login()">LOGIN</button>
+<input id="adminEmail" type="email"
+placeholder="Admin Email" autocomplete="username" required>
+<input id="adminPass" type="password"
+placeholder="Password" autocomplete="current-password" required>
+<button id="loginButton" onclick="login()">LOGIN</button>
 <p id="loginMsg"></p>
 </div>
 </section>
@@ -98,17 +98,12 @@ ORDER ON WHATSAPP
 <div class="panel admin">
 <h2>⚙️ ADMIN DASHBOARD</h2>
 <p>Welcome, Admin!</p>
-
 <h3>ADD DIAMOND PACKAGE</h3>
-<input id="diamondAmount" type="number"
-placeholder="Diamond quantity">
-<input id="diamondPrice" type="number"
-placeholder="Price in PKR">
+<input id="diamondAmount" type="number" placeholder="Diamond quantity">
+<input id="diamondPrice" type="number" placeholder="Price in PKR">
 <button onclick="addPackage()">ADD PACKAGE</button>
-
 <h3>MANAGE PACKAGES</h3>
 <div id="managePackages"></div>
-
 <button onclick="logout()">LOGOUT</button>
 </div>
 </section>
@@ -120,33 +115,29 @@ placeholder="Price in PKR">
 </footer>
 
 <script type="module">
-import { initializeApp } from
-"https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
 
 import {
-  getAuth,
-  signInWithEmailAndPassword,
-  signOut
+ getAuth,
+ signInWithEmailAndPassword,
+ signOut,
+ onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
 
 import {
-  getFirestore,
-  collection,
-  getDocs,
-  addDoc,
-  updateDoc,
-  deleteDoc,
-  doc
+ getFirestore,collection,getDocs,addDoc,
+ updateDoc,deleteDoc,doc
 } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
 
-// Keep your existing Firebase project configuration here.
+/* Firebase configuration */
 const firebaseConfig = {
-  apiKey: "PASTE_YOUR_EXISTING_API_KEY",
-  authDomain: "hassan-top-up.firebaseapp.com",
-  projectId: "hassan-top-up",
-  storageBucket: "hassan-top-up.firebasestorage.app",
-  messagingSenderId: "236361102733",
-  appId: "PASTE_YOUR_EXISTING_APP_ID"
+ apiKey: "AIzaSyCKQvHcPWzdHimwuCSlsL8nD556dyo_6pU",
+ authDomain: "hassan-top-up.firebaseapp.com",
+ projectId: "hassan-top-up",
+ storageBucket: "hassan-top-up.firebasestorage.app",
+ messagingSenderId: "236361102733",
+ appId: "1:236361102733:web:dc5499a92729a9b52bf9c4"
 };
 
 const app = initializeApp(firebaseConfig);
@@ -155,210 +146,223 @@ const db = getFirestore(app);
 
 let packages = [];
 
-function escapeHTML(s) {
-  return String(s).replace(/[&<>"']/g, c => ({
-    "&":"&amp;", "<":"&lt;", ">":"&gt;",
-    '"':"&quot;", "'":"&#39;"
-  }[c]));
+function el(id){
+ return document.getElementById(id);
 }
 
-async function loadPackages() {
-  const container = document.getElementById("packages");
-  container.textContent = "Loading packages...";
-
-  try {
-    const snapshot = await getDocs(collection(db, "packages"));
-
-    packages = snapshot.docs.map(item => ({
-      id: item.id,
-      ...item.data()
-    }));
-
-    render();
-  } catch(error) {
-    console.error(error);
-    container.textContent = "Could not load packages. Check Firestore rules.";
-  }
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",
+ '"':"&quot;","'":"&#39;"
+ }[c]));
 }
 
-function render() {
-  let html = "";
-  let options = '<option value="">Select Diamonds</option>';
+window.showLogin = function(){
+ el("login").classList.remove("hidden");
+ el("login").scrollIntoView({behavior:"smooth"});
+};
 
-  packages.forEach((p, i) => {
-    html += `<div class="card">
-      <h3>💎 ${p.diamonds} Diamonds</h3>
-      <p class="price">Rs. ${p.price}</p>
-      <button onclick="selectPackage(${i})">SELECT</button>
-    </div>`;
+async function loadPackages(){
+ el("packages").textContent="Loading packages...";
+ try{
+  const snapshot=await getDocs(collection(db,"packages"));
+  packages=snapshot.docs.map(item=>({
+   id:item.id,...item.data()
+  }));
+  render();
+ }catch(error){
+  console.error("Package loading error:",error);
+  el("packages").textContent="Packages could not load. Check Firestore rules.";
+ }
+}
 
-    options += `<option value="${i}">
-      ${p.diamonds} Diamonds - Rs.${p.price}
-    </option>`;
+function render(){
+ let html="";
+ let options='<option value="">Select Diamonds</option>';
+
+ packages.forEach((p,i)=>{
+  html+=`<div class="card">
+   <h3>💎 ${escapeHTML(p.diamonds)} Diamonds</h3>
+   <p class="price">Rs. ${escapeHTML(p.price)}</p>
+   <button onclick="selectPackage(${i})">SELECT</button>
+  </div>`;
+
+  options+=`<option value="${i}">
+   ${escapeHTML(p.diamonds)} Diamonds - Rs.${escapeHTML(p.price)}
+  </option>`;
+ });
+
+ el("packages").innerHTML=html||"No packages available.";
+ el("package").innerHTML=options;
+
+ el("managePackages").innerHTML=packages.map((p,i)=>`
+  <div class="item">
+   ${escapeHTML(p.diamonds)} Diamonds - Rs.${escapeHTML(p.price)}
+   <button onclick="editPackage(${i})">EDIT</button>
+   <button onclick="deletePackage(${i})">DELETE</button>
+  </div>
+ `).join("")||"No packages added yet.";
+}
+
+window.login=async function(){
+ const email=el("adminEmail").value.trim();
+ const password=el("adminPass").value;
+ const msg=el("loginMsg");
+
+ if(!email||!password){
+  msg.textContent="Enter your email and password.";
+  return;
+ }
+
+ el("loginButton").disabled=true;
+ msg.textContent="Logging in...";
+
+ try{
+  await signInWithEmailAndPassword(auth,email,password);
+  msg.textContent="";
+ }catch(error){
+  console.error("Firebase login error:",error.code,error.message);
+
+  const messages={
+   "auth/invalid-email":"Email address is not valid.",
+   "auth/user-not-found":"Admin account not found.",
+   "auth/wrong-password":"Password is incorrect.",
+   "auth/invalid-credential":"Email or password is incorrect.",
+   "auth/invalid-api-key":"Firebase API key is invalid. Check Firebase config.",
+   "auth/network-request-failed":"Internet connection problem.",
+   "auth/too-many-requests":"Too many attempts. Try again later.",
+   "auth/operation-not-allowed":"Enable Email/Password in Firebase Authentication."
+  };
+
+  msg.textContent=messages[error.code]||
+   "Login error: "+error.code;
+ }finally{
+  el("loginButton").disabled=false;
+ }
+};
+
+onAuthStateChanged(auth,user=>{
+ if(user){
+  el("login").classList.add("hidden");
+  el("dashboard").classList.remove("hidden");
+  loadPackages();
+ }else{
+  el("dashboard").classList.add("hidden");
+ }
+});
+
+window.logout=async function(){
+ try{
+  await signOut(auth);
+  el("adminPass").value="";
+  el("login").classList.remove("hidden");
+ }catch(error){
+  console.error(error);
+  alert("Logout failed.");
+ }
+};
+
+window.selectPackage=function(i){
+ el("package").value=String(i);
+ el("package").scrollIntoView({behavior:"smooth",block:"center"});
+};
+
+window.addPackage=async function(){
+ if(!auth.currentUser){
+  alert("Please login first.");
+  return;
+ }
+
+ const d=Number(el("diamondAmount").value);
+ const p=Number(el("diamondPrice").value);
+
+ if(!Number.isInteger(d)||d<=0||!Number.isFinite(p)||p<=0){
+  alert("Enter valid quantity and price.");
+  return;
+ }
+
+ try{
+  await addDoc(collection(db,"packages"),{
+   diamonds:d,price:p
   });
-
-  document.getElementById("packages").innerHTML =
-    html || "No packages available.";
-
-  document.getElementById("package").innerHTML = options;
-
-  document.getElementById("managePackages").innerHTML =
-    packages.map((p, i) => `
-      <div class="item">
-        ${p.diamonds} Diamonds - Rs.${p.price}
-        <button onclick="editPackage(${i})">EDIT</button>
-        <button onclick="deletePackage(${i})">DELETE</button>
-      </div>
-    `).join("") || "No packages added yet.";
-}
-
-window.showLogin = function() {
-  document.getElementById("login").classList.remove("hidden");
-  document.getElementById("login").scrollIntoView();
+  el("diamondAmount").value="";
+  el("diamondPrice").value="";
+  await loadPackages();
+  alert("Package saved!");
+ }catch(error){
+  console.error(error);
+  alert("Save failed. Check Firestore rules.");
+ }
 };
 
-window.login = async function() {
-  const email = document.getElementById("adminEmail").value.trim();
-  const password = document.getElementById("adminPass").value;
-  const msg = document.getElementById("loginMsg");
+window.editPackage=async function(i){
+ if(!auth.currentUser)return;
+ const item=packages[i];
+ let d=prompt("New diamond quantity",item.diamonds);
+ let p=prompt("New price in PKR",item.price);
+ if(d===null||p===null)return;
 
-  try {
-    await signInWithEmailAndPassword(auth, email, password);
+ d=Number(d);p=Number(p);
+ if(!Number.isInteger(d)||d<=0||!Number.isFinite(p)||p<=0){
+  alert("Invalid values.");
+  return;
+ }
 
-    document.getElementById("login").classList.add("hidden");
-    document.getElementById("dashboard").classList.remove("hidden");
-
-    render();
-  } catch(error) {
-    console.error(error);
-    msg.textContent = "Login failed. Check your email and password.";
-  }
-};
-
-window.logout = async function() {
-  try {
-    await signOut(auth);
-    document.getElementById("dashboard").classList.add("hidden");
-    document.getElementById("login").classList.remove("hidden");
-    document.getElementById("adminPass").value = "";
-  } catch(error) {
-    console.error(error);
-    alert("Logout failed.");
-  }
-};
-
-window.selectPackage = function(i) {
-  document.getElementById("package").value = i;
-  document.getElementById("package").scrollIntoView({
-    behavior:"smooth", block:"center"
+ try{
+  await updateDoc(doc(db,"packages",item.id),{
+   diamonds:d,price:p
   });
+  await loadPackages();
+  alert("Package updated!");
+ }catch(error){
+  console.error(error);
+  alert("Update failed. Check Firestore rules.");
+ }
 };
 
-window.addPackage = async function() {
-  const d = Number(document.getElementById("diamondAmount").value);
-  const p = Number(document.getElementById("diamondPrice").value);
+window.deletePackage=async function(i){
+ if(!auth.currentUser)return;
+ const item=packages[i];
+ if(!confirm("Delete this package?"))return;
 
-  if (!Number.isInteger(d) || d <= 0 || !Number.isFinite(p) || p <= 0) {
-    alert("Enter valid quantity and price");
-    return;
-  }
-
-  try {
-    await addDoc(collection(db, "packages"), {
-      diamonds: d,
-      price: p
-    });
-
-    document.getElementById("diamondAmount").value = "";
-    document.getElementById("diamondPrice").value = "";
-
-    await loadPackages();
-    alert("Package saved successfully!");
-  } catch(error) {
-    console.error(error);
-    alert("Package save failed. Check Firestore rules.");
-  }
+ try{
+  await deleteDoc(doc(db,"packages",item.id));
+  await loadPackages();
+  alert("Package deleted!");
+ }catch(error){
+  console.error(error);
+  alert("Delete failed. Check Firestore rules.");
+ }
 };
 
-window.editPackage = async function(i) {
-  const item = packages[i];
+el("orderForm").addEventListener("submit",e=>{
+ e.preventDefault();
 
-  let d = prompt("New diamond quantity", item.diamonds);
-  let p = prompt("New price in PKR", item.price);
+ const i=Number(el("package").value);
+ if(!Number.isInteger(i)||!packages[i]){
+  alert("Select a package.");
+  return;
+ }
 
-  if (d === null || p === null) return;
+ const uid=el("uid").value.trim();
+ if(!/^\d+$/.test(uid)){
+  alert("Enter a valid UID.");
+  return;
+ }
 
-  d = Number(d);
-  p = Number(p);
-
-  if (!Number.isInteger(d) || d <= 0 ||
-      !Number.isFinite(p) || p <= 0) {
-    alert("Invalid values");
-    return;
-  }
-
-  try {
-    await updateDoc(doc(db, "packages", item.id), {
-      diamonds: d,
-      price: p
-    });
-
-    await loadPackages();
-    alert("Package updated!");
-  } catch(error) {
-    console.error(error);
-    alert("Update failed. Check Firestore rules.");
-  }
-};
-
-window.deletePackage = async function(i) {
-  const item = packages[i];
-
-  if (!confirm("Delete this package?")) return;
-
-  try {
-    await deleteDoc(doc(db, "packages", item.id));
-    await loadPackages();
-    alert("Package deleted!");
-  } catch(error) {
-    console.error(error);
-    alert("Delete failed. Check Firestore rules.");
-  }
-};
-
-document.getElementById("orderForm").onsubmit = function(e) {
-  e.preventDefault();
-
-  const i = Number(document.getElementById("package").value);
-
-  if (!Number.isInteger(i) || !packages[i]) {
-    alert("Select a package");
-    return;
-  }
-
-  const uid = document.getElementById("uid").value.trim();
-
-  if (!/^\d+$/.test(uid)) {
-    alert("Enter a valid UID");
-    return;
-  }
-
-  const p = packages[i];
-  const player = document.getElementById("player").value.trim();
-  const payment = document.getElementById("payment").value;
-
-  const message = `HASSAN TOP UP ORDER
+ const p=packages[i];
+ const message=`HASSAN TOP UP ORDER
 UID: ${uid}
-Player: ${player}
+Player: ${el("player").value.trim()}
 Diamonds: ${p.diamonds}
 Price: Rs.${p.price}
-Payment: ${payment}`;
+Payment: ${el("payment").value}`;
 
-  const url = "https://wa.me/923185019561?text=" +
-    encodeURIComponent(message);
-
-  window.open(url, "_blank");
-};
+ window.open(
+  "https://wa.me/923185019561?text="+encodeURIComponent(message),
+  "_blank"
+ );
+});
 
 loadPackages();
 </script>
