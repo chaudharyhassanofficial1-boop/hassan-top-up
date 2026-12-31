@@ -8,35 +8,28 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#080d18;color:white;font-family:Arial}
-header{background:#111a2a;padding:18px;display:flex;
-justify-content:space-between;align-items:center;
-border-bottom:2px solid #ff3434}
+header{background:#111a2a;padding:18px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #ff3434}
 .logo{font-size:23px;font-weight:bold;color:#ff4545}
 .logo span{color:#45c5ff}
-button{background:#ff3434;color:white;border:0;
-padding:11px 17px;border-radius:6px;cursor:pointer}
+button{background:#ff3434;color:white;border:0;padding:11px 17px;border-radius:6px;cursor:pointer;margin:3px}
+button:disabled{opacity:.5;cursor:not-allowed}
 section{padding:30px 6%}
-.hero{text-align:center;padding:55px 10px;
-background:linear-gradient(130deg,#21102a,#102b49)}
+.hero{text-align:center;padding:55px 10px;background:linear-gradient(130deg,#21102a,#102b49)}
 .hero h1{font-size:38px;color:#ff4545}
 h2{text-align:center}
-.grid{display:grid;grid-template-columns:
-repeat(auto-fit,minmax(150px,1fr));gap:15px}
-.card,.panel{background:#162237;border:1px solid #30445f;
-padding:20px;border-radius:12px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px}
+.card,.panel{background:#162237;border:1px solid #30445f;padding:20px;border-radius:12px;text-align:center}
 .card h3{color:#45c5ff}
 .price{color:#ffce55;font-weight:bold}
-input,select{width:100%;padding:12px;margin:8px 0 15px;
-background:#0b1424;color:white;border:1px solid #40516a;
-border-radius:5px}
+input,select{width:100%;padding:12px;margin:8px 0 15px;background:#0b1424;color:white;border:1px solid #40516a;border-radius:5px}
 .order{max-width:500px;margin:auto}
-.admin{max-width:750px;margin:25px auto}
+.admin{max-width:850px;margin:25px auto}
 .hidden{display:none}
-.item{padding:12px;margin:10px 0;background:#0c1728;
-border-radius:7px}
+.item{padding:12px;margin:10px 0;background:#0c1728;border-radius:7px;overflow-wrap:anywhere}
 .green{background:#159d56}
-footer{text-align:center;padding:25px;background:#111a2a;
-color:#aaa}
+.blue{background:#1678c8}
+footer{text-align:center;padding:25px;background:#111a2a;color:#aaa}
+.status{color:#ffce55;font-weight:bold}
 </style>
 </head>
 <body>
@@ -66,8 +59,7 @@ color:#aaa}
 <option value="">Select Diamonds</option>
 </select>
 <label>Free Fire UID</label>
-<input id="uid" placeholder="Enter Player UID"
-inputmode="numeric" required>
+<input id="uid" placeholder="Enter Player UID" inputmode="numeric" required>
 <label>Player Name</label>
 <input id="player" placeholder="Player Name" required>
 <label>Payment Method</label>
@@ -77,7 +69,8 @@ inputmode="numeric" required>
 <option>JazzCash</option>
 <option>Bank Transfer</option>
 </select>
-<button class="green" type="submit">ORDER ON WHATSAPP</button>
+<button class="green" id="orderButton" type="submit">ORDER ON WHATSAPP</button>
+<p id="orderMsg"></p>
 </form>
 </div>
 </section>
@@ -85,10 +78,8 @@ inputmode="numeric" required>
 <section id="login" class="hidden">
 <div class="panel order">
 <h2>🔐 ADMIN LOGIN</h2>
-<input id="adminEmail" type="email"
-placeholder="Admin Email" autocomplete="username" required>
-<input id="adminPass" type="password"
-placeholder="Password" autocomplete="current-password" required>
+<input id="adminEmail" type="email" placeholder="Admin Email">
+<input id="adminPass" type="password" placeholder="Password">
 <button id="loginButton" onclick="login()">LOGIN</button>
 <p id="loginMsg"></p>
 </div>
@@ -98,12 +89,20 @@ placeholder="Password" autocomplete="current-password" required>
 <div class="panel admin">
 <h2>⚙️ ADMIN DASHBOARD</h2>
 <p>Welcome, Admin!</p>
+
 <h3>ADD DIAMOND PACKAGE</h3>
 <input id="diamondAmount" type="number" placeholder="Diamond quantity">
 <input id="diamondPrice" type="number" placeholder="Price in PKR">
 <button onclick="addPackage()">ADD PACKAGE</button>
+
 <h3>MANAGE PACKAGES</h3>
 <div id="managePackages"></div>
+
+<hr>
+<h3>📦 CUSTOMER ORDERS</h3>
+<button class="blue" onclick="loadOrders()">REFRESH ORDERS</button>
+<div id="manageOrders">Loading orders...</div>
+
 <button onclick="logout()">LOGOUT</button>
 </div>
 </section>
@@ -119,18 +118,14 @@ import {initializeApp}
 from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
 
 import {
- getAuth,
- signInWithEmailAndPassword,
- signOut,
- onAuthStateChanged
+ getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
 
 import {
  getFirestore,collection,getDocs,addDoc,
- updateDoc,deleteDoc,doc
+ updateDoc,deleteDoc,doc,serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
 
-/* Firebase configuration */
 const firebaseConfig = {
  apiKey: "AIzaSyCKQvHcPWzdHimwuCSlsL8nD556dyo_6pU",
  authDomain: "hassan-top-up.firebaseapp.com",
@@ -140,24 +135,23 @@ const firebaseConfig = {
  appId: "1:236361102733:web:dc5499a92729a9b52bf9c4"
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
 
-let packages = [];
+let packages=[];
+let orders=[];
 
-function el(id){
- return document.getElementById(id);
-}
+function el(id){return document.getElementById(id)}
 
 function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,c=>({
+ return String(value??"").replace(/[&<>"']/g,c=>({
  "&":"&amp;","<":"&lt;",">":"&gt;",
  '"':"&quot;","'":"&#39;"
  }[c]));
 }
 
-window.showLogin = function(){
+window.showLogin=function(){
  el("login").classList.remove("hidden");
  el("login").scrollIntoView({behavior:"smooth"});
 };
@@ -166,17 +160,15 @@ async function loadPackages(){
  el("packages").textContent="Loading packages...";
  try{
   const snapshot=await getDocs(collection(db,"packages"));
-  packages=snapshot.docs.map(item=>({
-   id:item.id,...item.data()
-  }));
-  render();
+  packages=snapshot.docs.map(item=>({id:item.id,...item.data()}));
+  renderPackages();
  }catch(error){
-  console.error("Package loading error:",error);
-  el("packages").textContent="Packages could not load. Check Firestore rules.";
+  console.error(error);
+  el("packages").textContent="Could not load packages.";
  }
 }
 
-function render(){
+function renderPackages(){
  let html="";
  let options='<option value="">Select Diamonds</option>';
 
@@ -186,10 +178,7 @@ function render(){
    <p class="price">Rs. ${escapeHTML(p.price)}</p>
    <button onclick="selectPackage(${i})">SELECT</button>
   </div>`;
-
-  options+=`<option value="${i}">
-   ${escapeHTML(p.diamonds)} Diamonds - Rs.${escapeHTML(p.price)}
-  </option>`;
+  options+=`<option value="${i}">${escapeHTML(p.diamonds)} Diamonds - Rs.${escapeHTML(p.price)}</option>`;
  });
 
  el("packages").innerHTML=html||"No packages available.";
@@ -210,7 +199,7 @@ window.login=async function(){
  const msg=el("loginMsg");
 
  if(!email||!password){
-  msg.textContent="Enter your email and password.";
+  msg.textContent="Enter email and password.";
   return;
  }
 
@@ -221,21 +210,16 @@ window.login=async function(){
   await signInWithEmailAndPassword(auth,email,password);
   msg.textContent="";
  }catch(error){
-  console.error("Firebase login error:",error.code,error.message);
-
+  console.error(error);
   const messages={
-   "auth/invalid-email":"Email address is not valid.",
-   "auth/user-not-found":"Admin account not found.",
-   "auth/wrong-password":"Password is incorrect.",
+   "auth/invalid-email":"Invalid email address.",
    "auth/invalid-credential":"Email or password is incorrect.",
-   "auth/invalid-api-key":"Firebase API key is invalid. Check Firebase config.",
-   "auth/network-request-failed":"Internet connection problem.",
-   "auth/too-many-requests":"Too many attempts. Try again later.",
-   "auth/operation-not-allowed":"Enable Email/Password in Firebase Authentication."
+   "auth/invalid-api-key":"Firebase API key is invalid.",
+   "auth/network-request-failed":"Check your internet connection.",
+   "auth/too-many-requests":"Too many attempts. Try later.",
+   "auth/operation-not-allowed":"Enable Email/Password sign-in in Firebase."
   };
-
-  msg.textContent=messages[error.code]||
-   "Login error: "+error.code;
+  msg.textContent=messages[error.code]||"Login error: "+error.code;
  }finally{
   el("loginButton").disabled=false;
  }
@@ -246,6 +230,7 @@ onAuthStateChanged(auth,user=>{
   el("login").classList.add("hidden");
   el("dashboard").classList.remove("hidden");
   loadPackages();
+  loadOrders();
  }else{
   el("dashboard").classList.add("hidden");
  }
@@ -268,10 +253,7 @@ window.selectPackage=function(i){
 };
 
 window.addPackage=async function(){
- if(!auth.currentUser){
-  alert("Please login first.");
-  return;
- }
+ if(!auth.currentUser)return alert("Please login first.");
 
  const d=Number(el("diamondAmount").value);
  const p=Number(el("diamondPrice").value);
@@ -282,16 +264,14 @@ window.addPackage=async function(){
  }
 
  try{
-  await addDoc(collection(db,"packages"),{
-   diamonds:d,price:p
-  });
+  await addDoc(collection(db,"packages"),{diamonds:d,price:p});
   el("diamondAmount").value="";
   el("diamondPrice").value="";
   await loadPackages();
   alert("Package saved!");
  }catch(error){
   console.error(error);
-  alert("Save failed. Check Firestore rules.");
+  alert("Package save failed.");
  }
 };
 
@@ -309,14 +289,12 @@ window.editPackage=async function(i){
  }
 
  try{
-  await updateDoc(doc(db,"packages",item.id),{
-   diamonds:d,price:p
-  });
+  await updateDoc(doc(db,"packages",item.id),{diamonds:d,price:p});
   await loadPackages();
   alert("Package updated!");
  }catch(error){
   console.error(error);
-  alert("Update failed. Check Firestore rules.");
+  alert("Update failed.");
  }
 };
 
@@ -331,11 +309,62 @@ window.deletePackage=async function(i){
   alert("Package deleted!");
  }catch(error){
   console.error(error);
-  alert("Delete failed. Check Firestore rules.");
+  alert("Delete failed.");
  }
 };
 
-el("orderForm").addEventListener("submit",e=>{
+/* Save and display customer orders */
+window.loadOrders=async function(){
+ if(!auth.currentUser)return;
+
+ el("manageOrders").textContent="Loading orders...";
+
+ try{
+  const snapshot=await getDocs(collection(db,"orders"));
+  orders=snapshot.docs.map(item=>({id:item.id,...item.data()}));
+  renderOrders();
+ }catch(error){
+  console.error("Order loading error:",error);
+  el("manageOrders").textContent="Orders could not load. Check Firestore rules.";
+ }
+};
+
+function renderOrders(){
+ if(!orders.length){
+  el("manageOrders").textContent="No customer orders yet.";
+  return;
+ }
+
+ el("manageOrders").innerHTML=orders.map((o,i)=>`
+  <div class="item">
+   <b>Order ${i+1}</b>
+   <p>UID: ${escapeHTML(o.uid)}</p>
+   <p>Player: ${escapeHTML(o.player)}</p>
+   <p>Diamonds: ${escapeHTML(o.diamonds)}</p>
+   <p>Price: Rs. ${escapeHTML(o.price)}</p>
+   <p>Payment: ${escapeHTML(o.payment)}</p>
+   <p>Status: <span class="status">${escapeHTML(o.status)}</span></p>
+   <button class="green" onclick="setOrderStatus(${i},'Completed')">COMPLETED</button>
+   <button onclick="setOrderStatus(${i},'Pending')">PENDING</button>
+  </div>
+ `).join("");
+}
+
+window.setOrderStatus=async function(i,status){
+ if(!auth.currentUser)return;
+ const item=orders[i];
+
+ try{
+  await updateDoc(doc(db,"orders",item.id),{status});
+  await loadOrders();
+ }catch(error){
+  console.error(error);
+  alert("Status update failed. Check Firestore rules.");
+ }
+};
+
+/* Customer order submission */
+el("orderForm").addEventListener("submit",async e=>{
  e.preventDefault();
 
  const i=Number(el("package").value);
@@ -345,23 +374,50 @@ el("orderForm").addEventListener("submit",e=>{
  }
 
  const uid=el("uid").value.trim();
+ const player=el("player").value.trim();
+ const payment=el("payment").value;
+
  if(!/^\d+$/.test(uid)){
   alert("Enter a valid UID.");
   return;
  }
 
  const p=packages[i];
- const message=`HASSAN TOP UP ORDER
+ el("orderButton").disabled=true;
+ el("orderMsg").textContent="Saving your order...";
+
+ try{
+  await addDoc(collection(db,"orders"),{
+   uid,
+   player,
+   diamonds:p.diamonds,
+   price:p.price,
+   payment,
+   status:"Pending",
+   createdAt:serverTimestamp()
+  });
+
+  const message=`HASSAN TOP UP ORDER
 UID: ${uid}
-Player: ${el("player").value.trim()}
+Player: ${player}
 Diamonds: ${p.diamonds}
 Price: Rs.${p.price}
-Payment: ${el("payment").value}`;
+Payment: ${payment}`;
 
- window.open(
-  "https://wa.me/923185019561?text="+encodeURIComponent(message),
-  "_blank"
- );
+  window.open(
+   "https://wa.me/923185019561?text="+encodeURIComponent(message),
+   "_blank"
+  );
+
+  el("orderMsg").textContent="Order saved. WhatsApp opened.";
+  el("orderForm").reset();
+
+ }catch(error){
+  console.error("Order save error:",error);
+  el("orderMsg").textContent="Order could not be saved. Please try again.";
+ }finally{
+  el("orderButton").disabled=false;
+ }
 });
 
 loadPackages();
