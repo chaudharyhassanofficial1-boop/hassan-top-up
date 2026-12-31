@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
- <meta name="google-site-verification" content="8V69IU1iSYhGNdjKDa_Kx3hCqrzzjuyNp3FbiPCjc74" />
+<meta name="google-site-verification" content="8V69IU1iSYhGNdjKDa_Kx3hCqrzzjuyNp3FbiPCjc74" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HASSAN TOP UP</title>
@@ -67,7 +67,6 @@ background:#111a2a;color:#aaa}
 <section>
 <div class="panel order">
 <h2>PLACE YOUR ORDER</h2>
-
 <form id="orderForm">
 
 <label>Selected Package</label>
@@ -93,32 +92,23 @@ inputmode="numeric" required>
 <button class="green" id="orderButton" type="submit">
 ORDER ON WHATSAPP
 </button>
-
 <p id="orderMsg"></p>
 </form>
 </div>
 </section>
 
-<!-- CUSTOMER ORDER TRACKING -->
 <section>
 <div class="panel order">
 <h2>🔎 TRACK MY ORDER</h2>
-
 <label>Order ID</label>
 <input id="trackOrderId" placeholder="Enter Order ID">
-
 <label>Free Fire UID</label>
 <input id="trackUid" placeholder="Enter Free Fire UID">
-
-<button class="blue" onclick="trackOrder()">
-CHECK STATUS
-</button>
-
+<button class="blue" onclick="trackOrder()">CHECK STATUS</button>
 <div id="trackResult"></div>
 </div>
 </section>
 
-<!-- ADMIN LOGIN -->
 <section id="login" class="hidden">
 <div class="panel order">
 <h2>🔐 ADMIN LOGIN</h2>
@@ -129,20 +119,14 @@ CHECK STATUS
 </div>
 </section>
 
-<!-- ADMIN DASHBOARD -->
 <section id="dashboard" class="hidden">
 <div class="panel admin">
-
 <h2>⚙️ ADMIN DASHBOARD</h2>
 <p>Welcome, Admin!</p>
 
 <h3>ADD DIAMOND PACKAGE</h3>
-<input id="diamondAmount" type="number"
-placeholder="Diamond quantity">
-
-<input id="diamondPrice" type="number"
-placeholder="Price in PKR">
-
+<input id="diamondAmount" type="number" placeholder="Diamond quantity">
+<input id="diamondPrice" type="number" placeholder="Price in PKR">
 <button onclick="addPackage()">ADD PACKAGE</button>
 
 <h3>MANAGE PACKAGES</h3>
@@ -151,10 +135,7 @@ placeholder="Price in PKR">
 <hr>
 
 <h3>📦 CUSTOMER ORDERS</h3>
-<button class="blue" onclick="loadOrders()">
-REFRESH ORDERS
-</button>
-
+<button class="blue" onclick="loadOrders()">REFRESH ORDERS</button>
 <div id="manageOrders">Loading orders...</div>
 
 <button onclick="logout()">LOGOUT</button>
@@ -183,7 +164,6 @@ import {
 getFirestore,
 collection,
 getDocs,
-getDoc,
 addDoc,
 updateDoc,
 deleteDoc,
@@ -191,6 +171,7 @@ doc,
 serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
 
+// FIREBASE CONFIG
 
 const firebaseConfig = {
  apiKey: "AIzaSyCKQvHcPWzdHimwuCSlsL8nD556dyo_6pU",
@@ -222,14 +203,12 @@ function escapeHTML(value){
  }[c]));
 }
 
-
-// LOGIN DISPLAY
+// SHOW ADMIN LOGIN
 
 window.showLogin=function(){
  el("login").classList.remove("hidden");
  el("login").scrollIntoView({behavior:"smooth"});
 };
-
 
 // LOAD PACKAGES
 
@@ -252,7 +231,6 @@ async function loadPackages(){
   el("packages").textContent="Could not load packages.";
  }
 }
-
 
 // DISPLAY PACKAGES
 
@@ -288,9 +266,7 @@ function renderPackages(){
    <button onclick="deletePackage(${i})">DELETE</button>
   </div>
  `).join("")||"No packages added yet.";
-
 }
-
 
 // ADMIN LOGIN
 
@@ -309,64 +285,43 @@ window.login=async function(){
  msg.textContent="Logging in...";
 
  try{
-
   await signInWithEmailAndPassword(auth,email,password);
   msg.textContent="";
-
  }catch(error){
-
   console.error(error);
   msg.textContent="Login error: "+error.code;
-
  }finally{
-
   el("loginButton").disabled=false;
-
  }
-
 };
-
 
 // AUTH CHECK
 
 onAuthStateChanged(auth,user=>{
 
  if(user){
-
   el("login").classList.add("hidden");
   el("dashboard").classList.remove("hidden");
-
   loadPackages();
   loadOrders();
-
  }else{
-
   el("dashboard").classList.add("hidden");
-
  }
-
 });
-
 
 // LOGOUT
 
 window.logout=async function(){
 
  try{
-
   await signOut(auth);
   el("adminPass").value="";
   el("login").classList.remove("hidden");
-
  }catch(error){
-
   console.error(error);
   alert("Logout failed.");
-
  }
-
 };
-
 
 // SELECT PACKAGE
 
@@ -378,9 +333,7 @@ window.selectPackage=function(i){
   behavior:"smooth",
   block:"center"
  });
-
 };
-
 
 // ADD PACKAGE
 
@@ -395,14 +348,11 @@ window.addPackage=async function(){
 
  if(!Number.isInteger(d)||d<=0||
  !Number.isFinite(p)||p<=0){
-
   alert("Enter valid quantity and price.");
   return;
-
  }
 
  try{
-
   await addDoc(collection(db,"packages"),{
    diamonds:d,
    price:p
@@ -412,18 +362,13 @@ window.addPackage=async function(){
   el("diamondPrice").value="";
 
   await loadPackages();
-
   alert("Package saved!");
 
  }catch(error){
-
   console.error(error);
   alert("Package save failed.");
-
  }
-
 };
-
 
 // EDIT PACKAGE
 
@@ -443,14 +388,11 @@ window.editPackage=async function(i){
 
  if(!Number.isInteger(d)||d<=0||
  !Number.isFinite(p)||p<=0){
-
   alert("Invalid values.");
   return;
-
  }
 
  try{
-
   await updateDoc(doc(db,"packages",item.id),{
    diamonds:d,
    price:p
@@ -460,14 +402,10 @@ window.editPackage=async function(i){
   alert("Package updated!");
 
  }catch(error){
-
   console.error(error);
   alert("Update failed.");
-
  }
-
 };
-
 
 // DELETE PACKAGE
 
@@ -480,22 +418,15 @@ window.deletePackage=async function(i){
  if(!confirm("Delete this package?"))return;
 
  try{
-
   await deleteDoc(doc(db,"packages",item.id));
-
   await loadPackages();
-
   alert("Package deleted!");
 
  }catch(error){
-
   console.error(error);
   alert("Delete failed.");
-
  }
-
 };
-
 
 // LOAD CUSTOMER ORDERS
 
@@ -506,7 +437,6 @@ window.loadOrders=async function(){
  el("manageOrders").textContent="Loading orders...";
 
  try{
-
   const snapshot=await getDocs(collection(db,"orders"));
 
   orders=snapshot.docs.map(item=>({
@@ -517,40 +447,30 @@ window.loadOrders=async function(){
   renderOrders();
 
  }catch(error){
-
   console.error(error);
-
   el("manageOrders").textContent=
   "Orders could not load. Check Firestore rules.";
-
  }
-
 };
-
 
 // DISPLAY ORDERS
 
 function renderOrders(){
 
  if(!orders.length){
-
   el("manageOrders").textContent="No customer orders yet.";
   return;
-
  }
 
  el("manageOrders").innerHTML=orders.map((o,i)=>`
 
   <div class="item">
-
    <b>Order ID: ${escapeHTML(o.id)}</b>
-
    <p>UID: ${escapeHTML(o.uid)}</p>
    <p>Player: ${escapeHTML(o.player)}</p>
    <p>Diamonds: ${escapeHTML(o.diamonds)}</p>
    <p>Price: Rs. ${escapeHTML(o.price)}</p>
    <p>Payment: ${escapeHTML(o.payment)}</p>
-
    <p>Status:
    <span class="status">${escapeHTML(o.status)}</span>
    </p>
@@ -563,13 +483,10 @@ function renderOrders(){
    <button onclick="setOrderStatus(${i},'Pending')">
    PENDING
    </button>
-
   </div>
 
  `).join("");
-
 }
-
 
 // CHANGE ORDER STATUS
 
@@ -580,7 +497,6 @@ window.setOrderStatus=async function(i,status){
  const item=orders[i];
 
  try{
-
   await updateDoc(doc(db,"orders",item.id),{
    status
   });
@@ -588,82 +504,20 @@ window.setOrderStatus=async function(i,status){
   await loadOrders();
 
  }catch(error){
-
   console.error(error);
   alert("Status update failed. Check Firestore rules.");
-
  }
-
 };
 
+// CUSTOMER TRACKING
 
-// CUSTOMER TRACK ORDER
+// Public tracking is disabled until secure server-side
+// verification is configured. Do not open public order reads.
 
-window.trackOrder=async function(){
-
- const orderId=el("trackOrderId").value.trim();
- const uid=el("trackUid").value.trim();
- const result=el("trackResult");
-
- if(!orderId||!uid){
-
-  result.textContent="Enter Order ID and UID.";
-  return;
-
- }
-
- if(!/^\d+$/.test(uid)){
-
-  result.textContent="Enter a valid UID.";
-  return;
-
- }
-
- result.textContent="Checking order...";
-
- try{
-
-  const orderRef=doc(db,"orders",orderId);
-  const snapshot=await getDoc(orderRef);
-
-  if(!snapshot.exists()){
-
-   result.textContent="Order not found.";
-   return;
-
-  }
-
-  const data=snapshot.data();
-
-  if(data.uid!==uid){
-
-   result.textContent="Order details do not match.";
-   return;
-
-  }
-
-  result.innerHTML=`
-   <div class="item">
-    <h3>Order Found!</h3>
-    <p>Order ID: ${escapeHTML(orderId)}</p>
-    <p>Diamonds: ${escapeHTML(data.diamonds)}</p>
-    <p>Status:
-    <span class="status">${escapeHTML(data.status)}</span>
-    </p>
-   </div>
-  `;
-
- }catch(error){
-
-  console.error(error);
-
-  result.textContent=
-  "Tracking unavailable. Check Firestore security rules.";
-
- }
-
+window.trackOrder=function(){
+ el("trackResult").textContent=
+ "Please contact HASSAN TOP UP on WhatsApp to check your order status.";
 };
-
 
 // CUSTOMER ORDER SUBMISSION
 
@@ -674,10 +528,8 @@ el("orderForm").addEventListener("submit",async e=>{
  const i=Number(el("package").value);
 
  if(!Number.isInteger(i)||!packages[i]){
-
   alert("Select a package.");
   return;
-
  }
 
  const uid=el("uid").value.trim();
@@ -685,10 +537,8 @@ el("orderForm").addEventListener("submit",async e=>{
  const payment=el("payment").value;
 
  if(!/^\d+$/.test(uid)){
-
   alert("Enter a valid UID.");
   return;
-
  }
 
  const p=packages[i];
@@ -725,11 +575,8 @@ Payment: ${payment}`;
    <b>Order saved!</b>
    <p>Your Order ID:</p>
    <b>${escapeHTML(orderId)}</b>
-   <p>Save this ID to track your order.</p>
+   <p>Save this ID to check your order with the store.</p>
   `;
-
-  el("trackOrderId").value=orderId;
-  el("trackUid").value=uid;
 
   window.open(
    "https://wa.me/923185019561?text="+
@@ -747,13 +594,10 @@ Payment: ${payment}`;
   "Order could not be saved. Please try again.";
 
  }finally{
-
   el("orderButton").disabled=false;
-
  }
 
 });
-
 
 // START
 
