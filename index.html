@@ -13,6 +13,49 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:#101010;color:#fff;font-family:Arial,sans-serif}
 
+/* LOADING SCREEN */
+#loader{
+position:fixed;inset:0;z-index:9999;
+background:#080808;display:flex;
+align-items:center;justify-content:center;
+flex-direction:column;
+transition:opacity .6s,visibility .6s
+}
+#loader.hide{opacity:0;visibility:hidden}
+.loader-logo{
+font-size:30px;font-weight:900;color:#ffb52b;
+text-shadow:0 0 15px #ff9d00;
+animation:logoPulse 1.2s infinite alternate
+}
+.loader-logo span{color:white}
+.loader-diamond{
+font-size:48px;margin:18px 0;
+animation:diamondSpin 1.5s infinite linear;
+filter:drop-shadow(0 0 12px #ffb52b)
+}
+.loader-bar{
+width:180px;height:5px;background:#333;
+border-radius:20px;overflow:hidden
+}
+.loader-bar:after{
+content:"";display:block;width:45%;height:100%;
+background:#ffb52b;border-radius:20px;
+animation:loadingMove 1s infinite ease-in-out
+}
+@keyframes logoPulse{
+from{opacity:.65;transform:scale(.97)}
+to{opacity:1;transform:scale(1.04)}
+}
+@keyframes diamondSpin{
+0%{transform:rotateY(0deg)}
+100%{transform:rotateY(360deg)}
+}
+@keyframes loadingMove{
+from{transform:translateX(-100%)}
+to{transform:translateX(250%)}
+}
+
+/* HEADER */
 header{
 position:sticky;top:0;z-index:100;background:#080808;
 min-height:72px;padding:12px 6%;display:flex;
@@ -22,13 +65,24 @@ border-bottom:2px solid #f5a623
 .logo{font-size:23px;font-weight:900;color:#ffb52b}
 .logo span{color:white}
 
+/* PREMIUM BUTTONS */
 button{
-background:#f5a623;color:#111;border:0;padding:12px 18px;
-border-radius:5px;cursor:pointer;font-weight:bold;margin:3px;
-transition:.2s
+position:relative;overflow:hidden;
+background:linear-gradient(135deg,#ffc04a,#f5a623);
+color:#111;border:1px solid #ffc45c;
+padding:12px 18px;border-radius:6px;
+cursor:pointer;font-weight:bold;margin:3px;
+transition:transform .25s,box-shadow .25s,filter .25s
 }
-button:hover{filter:brightness(1.15);transform:translateY(-2px)}
-button:disabled{opacity:.5;cursor:not-allowed}
+button:hover{
+filter:brightness(1.12);
+transform:translateY(-3px);
+box-shadow:0 0 10px rgba(255,181,43,.65),
+0 0 22px rgba(255,181,43,.3)
+}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+button:focus-visible{outline:2px solid white;outline-offset:3px}
 
 .hero{
 min-height:440px;padding:85px 15px;text-align:center;
@@ -37,7 +91,12 @@ justify-content:center;
 background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.65)),
 url("https://chaudharyhassanofficial1-boop.github.io/hassan-top-up/Neon%20Free%20Fire%20Diamond%20Top-Up%20Shop.png")
 center/cover no-repeat;
-border-bottom:3px solid #f5a623
+border-bottom:3px solid #f5a623;
+animation:heroAppear .8s ease both
+}
+@keyframes heroAppear{
+from{opacity:0;transform:translateY(15px)}
+to{opacity:1;transform:translateY(0)}
 }
 .tag{color:#ffb52b;font-weight:bold;letter-spacing:3px}
 .hero h1{font-size:48px;margin:15px 0;color:#ffb52b;text-shadow:0 3px 15px #000}
@@ -86,13 +145,17 @@ label{display:block;text-align:left;margin-top:14px;color:#ddd;font-size:14px}
 input,select{
 width:100%;padding:14px;margin:8px 0 5px;
 background:#101010;color:white;border:1px solid #555;
-border-radius:5px;font-size:15px
+border-radius:5px;font-size:15px;
+transition:border-color .2s,box-shadow .2s
 }
-input:focus,select:focus{outline:1px solid #ffb52b;border-color:#ffb52b}
+input:focus,select:focus{
+outline:1px solid #ffb52b;border-color:#ffb52b;
+box-shadow:0 0 9px rgba(255,181,43,.2)
+}
 .full{width:100%;margin-top:18px}
-.green{background:#159d56;color:white}
-.blue{background:#1678c8;color:white}
-.red{background:#d93636;color:white}
+.green{background:linear-gradient(135deg,#20bd70,#118447);color:white;border-color:#28d982}
+.blue{background:linear-gradient(135deg,#2999ee,#1264b4);color:white;border-color:#2999ee}
+.red{background:linear-gradient(135deg,#f04b4b,#b91f1f);color:white;border-color:#f04b4b}
 .hidden{display:none!important}
 .admin{max-width:950px;margin:auto}
 
@@ -157,6 +220,23 @@ border-radius:20px;transition:.4s
 }
 .track-fill.done{width:100%;background:#21bb69}
 
+/* SMOOTH SECTION ANIMATION */
+.reveal{
+opacity:0;transform:translateY(25px);
+transition:opacity .7s ease,transform .7s ease
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.card.reveal{transition:opacity .6s ease,transform .6s ease,box-shadow .25s,border-color .25s}
+@media(prefers-reduced-motion:reduce){
+*,*:before,*:after{
+scroll-behavior:auto!important;
+animation-duration:.01ms!important;
+animation-iteration-count:1!important;
+transition-duration:.01ms!important
+}
+.reveal{opacity:1;transform:none}
+}
+
 @media(max-width:600px){
 header{padding:12px 4%}
 .logo{font-size:18px}
@@ -180,6 +260,14 @@ section{padding:28px 4%}
 
 <body>
 
+<!-- LOADING SCREEN -->
+<div id="loader">
+<div class="loader-logo">HASSAN <span>TOP UP</span></div>
+<div class="loader-diamond">💎</div>
+<div class="loader-bar"></div>
+<p class="notice">Loading your diamond store...</p>
+</div>
+
 <header>
 <div class="logo">HASSAN <span>TOP UP 💎</span></div>
 <button onclick="showLogin()">ADMIN LOGIN</button>
@@ -193,12 +281,12 @@ section{padding:28px 4%}
 <button onclick="document.getElementById('packagesSection').scrollIntoView({behavior:'smooth'})">BUY DIAMONDS</button>
 </div>
 
-<section id="packagesSection">
+<section id="packagesSection" class="reveal">
 <h2>💎 SELECT YOUR DIAMONDS</h2>
 <div class="grid" id="packages">Loading packages...</div>
 </section>
 
-<section id="orderSection">
+<section id="orderSection" class="reveal">
 <div class="panel order">
 <h2>🛒 COMPLETE YOUR ORDER</h2>
 <form id="orderForm">
@@ -228,7 +316,7 @@ section{padding:28px 4%}
 </div>
 </section>
 
-<section id="trackingSection">
+<section id="trackingSection" class="reveal">
 <div class="panel order">
 <h2>🔎 TRACK YOUR ORDER</h2>
 <label>Enter Your Order ID</label>
@@ -334,10 +422,35 @@ let orders=[];
 
 function el(id){return document.getElementById(id)}
 
+function hideLoader(){
+el("loader").classList.add("hide");
+}
+
 function escapeHTML(value){
 return String(value??"").replace(/[&<>"']/g,c=>({
 "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
 }[c]));
+}
+
+/* SECTION REVEAL ANIMATION */
+function setupReveal(){
+const items=document.querySelectorAll(".reveal");
+
+if(!("IntersectionObserver" in window)){
+items.forEach(item=>item.classList.add("visible"));
+return;
+}
+
+const observer=new IntersectionObserver((entries)=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("visible");
+observer.unobserve(entry.target);
+}
+});
+},{threshold:.12});
+
+items.forEach(item=>observer.observe(item));
 }
 
 async function ensureCustomerAuth(){
@@ -722,7 +835,16 @@ el("orderButton").disabled=false;
 }
 });
 
-loadPackages();
+/* START WEBSITE */
+setupReveal();
+
+try{
+await loadPackages();
+}catch(error){
+console.error(error);
+}finally{
+setTimeout(hideLoader,500);
+}
 </script>
 </body>
 </html>
