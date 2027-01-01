@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -494,13 +495,22 @@ window.trackOrder=async function(){
    <p>Diamonds: ${escapeHTML(order.diamonds)}</p>
    <p>Status: <b class="status">${escapeHTML(order.status)}</b></p>
   `;
+
  }catch(error){
-  console.error(error);
-  result.textContent="Could not check order. Please try again.";
+
+  // UPDATED TRACKING ERROR
+
+  console.error("Tracking Error:",error);
+
+  result.innerHTML=`
+    <b style="color:#ff4545">Tracking Error</b>
+    <p>${escapeHTML(error.code || "Unknown error")}</p>
+    <p>${escapeHTML(error.message || "Please try again.")}</p>
+  `;
  }
 };
 
- // CUSTOMER ORDER SUBMISSION
+// CUSTOMER ORDER SUBMISSION
 
 el("orderForm").addEventListener("submit",async e=>{
  e.preventDefault();
@@ -585,7 +595,6 @@ Payment: ${payment}`;
   el("orderButton").disabled=false;
  }
 });
-
 
 // START
 
