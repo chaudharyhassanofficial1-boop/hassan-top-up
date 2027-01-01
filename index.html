@@ -90,7 +90,7 @@ footer{text-align:center;padding:25px;background:#111a2a;color:#aaa}
 <input id="trackOrderId" placeholder="Enter Order ID">
 <button class="blue" onclick="trackOrder()">CHECK STATUS</button>
 <div id="trackResult"></div>
-<p>Tracking works in the same browser where you placed your order.</p>
+<p>Customer tracking works in the same browser where you placed your order.</p>
 </div>
 </section>
 
@@ -190,15 +190,21 @@ function escapeHTML(value){
  }[c]));
 }
 
-// CUSTOMER ANONYMOUS AUTH
+// CUSTOMER AUTH
 
 async function ensureCustomerAuth(){
+
+ if(auth.currentUser && auth.currentUser.uid===ADMIN_UID){
+  throw new Error(
+   "Admin is logged in. Use a separate customer browser to place an order."
+  );
+ }
+
  if(!auth.currentUser){
-  await signInAnonymously(auth);
+  const credential=await signInAnonymously(auth);
+  return credential.user;
  }
- if(auth.currentUser.uid===ADMIN_UID){
-  throw new Error("Please use a customer browser for ordering.");
- }
+
  return auth.currentUser;
 }
 
@@ -213,13 +219,17 @@ window.showLogin=function(){
 
 async function loadPackages(){
  el("packages").textContent="Loading packages...";
+
  try{
   const snapshot=await getDocs(collection(db,"packages"));
+
   packages=snapshot.docs.map(item=>({
    id:item.id,
    ...item.data()
   }));
+
   renderPackages();
+
  }catch(error){
   console.error(error);
   el("packages").textContent="Could not load packages.";
@@ -229,10 +239,12 @@ async function loadPackages(){
 // DISPLAY PACKAGES
 
 function renderPackages(){
+
  let html="";
  let options='<option value="">Select Diamonds</option>';
 
  packages.forEach((p,i)=>{
+
   html+=`
   <div class="card">
    <h3>💎 ${escapeHTML(p.diamonds)} Diamonds</h3>
@@ -242,7 +254,7 @@ function renderPackages(){
 
   options+=`
   <option value="${i}">
-  ${escapeHTML(p.diamonds)} Diamonds - Rs.${escapeHTML(p.price)}
+   ${escapeHTML(p.diamonds)} Diamonds - Rs.${escapeHTML(p.price)}
   </option>`;
  });
 
@@ -261,6 +273,7 @@ function renderPackages(){
 // ADMIN LOGIN
 
 window.login=async function(){
+
  const email=el("adminEmail").value.trim();
  const password=el("adminPass").value;
  const msg=el("loginMsg");
@@ -274,11 +287,22 @@ window.login=async function(){
  msg.textContent="Logging in...";
 
  try{
-  await signInWithEmailAndPassword(auth,email,password);
-  msg.textContent="";
+  const credential=await signInWithEmailAndPassword(
+   auth,email,password
+  );
+
+  if(credential.user.uid!==ADMIN_UID){
+   await signOut(auth);
+   msg.textContent="This account is not an authorized admin.";
+   return;
+  }
+
+  msg.textContent="Login successful.";
+
  }catch(error){
   console.error(error);
   msg.textContent="Login error: "+error.code;
+
  }finally{
   el("loginButton").disabled=false;
  }
@@ -287,23 +311,31 @@ window.login=async function(){
 // AUTH CHECK
 
 onAuthStateChanged(auth,user=>{
+
  if(user && user.uid===ADMIN_UID){
+
   el("login").classList.add("hidden");
   el("dashboard").classList.remove("hidden");
+
   loadPackages();
   loadOrders();
+
  }else{
+
   el("dashboard").classList.add("hidden");
+
  }
 });
 
 // LOGOUT
 
 window.logout=async function(){
+
  try{
   await signOut(auth);
   el("adminPass").value="";
   el("login").classList.remove("hidden");
+
  }catch(error){
   console.error(error);
   alert("Logout failed.");
@@ -313,7 +345,9 @@ window.logout=async function(){
 // SELECT PACKAGE
 
 window.selectPackage=function(i){
+
  el("package").value=String(i);
+
  el("package").scrollIntoView({
   behavior:"smooth",
   block:"center"
@@ -323,6 +357,7 @@ window.selectPackage=function(i){
 // ADD PACKAGE
 
 window.addPackage=async function(){
+
  if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID){
   return alert("Please login as admin first.");
  }
@@ -336,14 +371,18 @@ window.addPackage=async function(){
  }
 
  try{
+
   await addDoc(collection(db,"packages"),{
    diamonds:d,
    price:p
   });
+
   el("diamondAmount").value="";
   el("diamondPrice").value="";
+
   await loadPackages();
   alert("Package saved!");
+
  }catch(error){
   console.error(error);
   alert("Package save failed.");
@@ -353,9 +392,11 @@ window.addPackage=async function(){
 // EDIT PACKAGE
 
 window.editPackage=async function(i){
+
  if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID)return;
 
  const item=packages[i];
+
  let d=prompt("New diamond quantity",item.diamonds);
  let p=prompt("New price in PKR",item.price);
 
@@ -370,12 +411,15 @@ window.editPackage=async function(i){
  }
 
  try{
+
   await updateDoc(doc(db,"packages",item.id),{
    diamonds:d,
    price:p
   });
+
   await loadPackages();
   alert("Package updated!");
+
  }catch(error){
   console.error(error);
   alert("Update failed.");
@@ -385,15 +429,20 @@ window.editPackage=async function(i){
 // DELETE PACKAGE
 
 window.deletePackage=async function(i){
+
  if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID)return;
 
  const item=packages[i];
+
  if(!confirm("Delete this package?"))return;
 
  try{
+
   await deleteDoc(doc(db,"packages",item.id));
+
   await loadPackages();
   alert("Package deleted!");
+
  }catch(error){
   console.error(error);
   alert("Delete failed.");
@@ -403,26 +452,33 @@ window.deletePackage=async function(i){
 // LOAD CUSTOMER ORDERS
 
 window.loadOrders=async function(){
+
  if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID)return;
 
  el("manageOrders").textContent="Loading orders...";
 
  try{
+
   const snapshot=await getDocs(collection(db,"orders"));
+
   orders=snapshot.docs.map(item=>({
    id:item.id,
    ...item.data()
   }));
+
   renderOrders();
+
  }catch(error){
   console.error(error);
-  el("manageOrders").textContent="Orders could not load. Check Firestore rules.";
+  el("manageOrders").textContent=
+   "Orders could not load. Check Firestore rules.";
  }
 };
 
 // DISPLAY ORDERS
 
 function renderOrders(){
+
  if(!orders.length){
   el("manageOrders").textContent="No customer orders yet.";
   return;
@@ -446,14 +502,21 @@ function renderOrders(){
 // CHANGE ORDER STATUS
 
 window.setOrderStatus=async function(i,status){
+
  if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID)return;
 
  const item=orders[i];
+
  if(!["Pending","Completed"].includes(status))return;
 
  try{
-  await updateDoc(doc(db,"orders",item.id),{status});
+
+  await updateDoc(doc(db,"orders",item.id),{
+   status
+  });
+
   await loadOrders();
+
  }catch(error){
   console.error(error);
   alert("Status update failed. Check Firestore rules.");
@@ -463,6 +526,7 @@ window.setOrderStatus=async function(i,status){
 // CUSTOMER TRACKING
 
 window.trackOrder=async function(){
+
  const orderId=el("trackOrderId").value.trim();
  const result=el("trackResult");
 
@@ -474,8 +538,17 @@ window.trackOrder=async function(){
  result.textContent="Checking order...";
 
  try{
-  const user=await ensureCustomerAuth();
-  const orderSnap=await getDoc(doc(db,"orders",orderId));
+
+  let user=auth.currentUser;
+
+  if(!user){
+   const credential=await signInAnonymously(auth);
+   user=credential.user;
+  }
+
+  const orderSnap=await getDoc(
+   doc(db,"orders",orderId)
+  );
 
   if(!orderSnap.exists()){
    result.textContent="Order not found or access denied.";
@@ -483,9 +556,11 @@ window.trackOrder=async function(){
   }
 
   const order=orderSnap.data();
+  const isAdmin=user.uid===ADMIN_UID;
 
-  if(order.ownerUid!==user.uid){
-   result.textContent="This order belongs to another browser or account.";
+  if(!isAdmin && order.ownerUid!==user.uid){
+   result.textContent=
+    "This order belongs to another browser or account.";
    return;
   }
 
@@ -493,19 +568,19 @@ window.trackOrder=async function(){
    <h3>Order Status</h3>
    <p>Order ID: ${escapeHTML(orderId)}</p>
    <p>Diamonds: ${escapeHTML(order.diamonds)}</p>
-   <p>Status: <b class="status">${escapeHTML(order.status)}</b></p>
+   <p>Status:
+    <b class="status">${escapeHTML(order.status)}</b>
+   </p>
   `;
 
  }catch(error){
 
-  // UPDATED TRACKING ERROR
-
   console.error("Tracking Error:",error);
 
   result.innerHTML=`
-    <b style="color:#ff4545">Tracking Error</b>
-    <p>${escapeHTML(error.code || "Unknown error")}</p>
-    <p>${escapeHTML(error.message || "Please try again.")}</p>
+   <b style="color:#ff4545">Tracking Error</b>
+   <p>${escapeHTML(error.code||"Unknown error")}</p>
+   <p>${escapeHTML(error.message||"Please try again.")}</p>
   `;
  }
 };
@@ -513,6 +588,7 @@ window.trackOrder=async function(){
 // CUSTOMER ORDER SUBMISSION
 
 el("orderForm").addEventListener("submit",async e=>{
+
  e.preventDefault();
 
  const i=Number(el("package").value);
@@ -541,19 +617,26 @@ el("orderForm").addEventListener("submit",async e=>{
  el("orderButton").disabled=true;
  el("orderMsg").textContent="Saving your order...";
 
+ // Open WhatsApp window immediately to avoid popup blocking.
+ const whatsappWindow=window.open("about:blank","_blank");
+
  try{
+
   const customer=await ensureCustomerAuth();
 
-  const orderRef=await addDoc(collection(db,"orders"),{
-   uid,
-   player,
-   diamonds:p.diamonds,
-   price:p.price,
-   payment,
-   status:"Pending",
-   createdAt:serverTimestamp(),
-   ownerUid:customer.uid
-  });
+  const orderRef=await addDoc(
+   collection(db,"orders"),
+   {
+    uid,
+    player,
+    diamonds:p.diamonds,
+    price:p.price,
+    payment,
+    status:"Pending",
+    createdAt:serverTimestamp(),
+    ownerUid:customer.uid
+   }
+  );
 
   const orderId=orderRef.id;
 
@@ -567,33 +650,51 @@ Price: Rs.${p.price}
 Payment: ${payment}`;
 
   el("orderMsg").innerHTML=`
-   <b>Order saved!</b>
+   <b>Order saved successfully!</b>
    <p>Your Order ID:</p>
    <b>${escapeHTML(orderId)}</b>
-   <p>Save this ID. Check status using this same browser.</p>
+   <p>Save this ID. Track your order using the same browser.</p>
   `;
 
   el("trackOrderId").value=orderId;
 
-  window.open(
-   "https://wa.me/923185019561?text="+encodeURIComponent(message),
-   "_blank"
-  );
+  if(whatsappWindow && !whatsappWindow.closed){
+
+   whatsappWindow.location.href=
+    "https://wa.me/923185019561?text="+
+    encodeURIComponent(message);
+
+  }else{
+
+   el("orderMsg").innerHTML+=`
+    <p>WhatsApp could not open automatically.
+    Your order is saved. Please contact us on WhatsApp.</p>
+   `;
+
+  }
 
   el("orderForm").reset();
 
  }catch(error){
+
+  if(whatsappWindow && !whatsappWindow.closed){
+   whatsappWindow.close();
+  }
+
   console.error("Order save error:",error);
 
-  el("orderMsg").innerHTML=
-   "<b style='color:#ff4545'>Order Error</b><br>"+
-   escapeHTML(error.code || "Unknown error")+
-   "<br>"+
-   escapeHTML(error.message || "Please try again.");
+  el("orderMsg").innerHTML=`
+   <b style="color:#ff4545">Order Error</b><br>
+   ${escapeHTML(error.code||"Unknown error")}<br>
+   ${escapeHTML(error.message||"Please try again.")}
+  `;
 
  }finally{
+
   el("orderButton").disabled=false;
+
  }
+
 });
 
 // START
