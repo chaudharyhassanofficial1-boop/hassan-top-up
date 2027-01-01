@@ -19,39 +19,29 @@ min-height:72px;padding:12px 6%;display:flex;
 align-items:center;justify-content:space-between;
 border-bottom:2px solid #f5a623
 }
-
 .logo{font-size:23px;font-weight:900;color:#ffb52b}
 .logo span{color:white}
 
 button{
 background:#f5a623;color:#111;border:0;padding:12px 18px;
-border-radius:5px;cursor:pointer;font-weight:bold;margin:3px
+border-radius:5px;cursor:pointer;font-weight:bold;margin:3px;
+transition:.2s
 }
-button:hover{filter:brightness(1.12)}
+button:hover{filter:brightness(1.15);transform:translateY(-2px)}
 button:disabled{opacity:.5;cursor:not-allowed}
 
-/* FREE FIRE BANNER */
 .hero{
-min-height:440px;
-padding:85px 15px;
-text-align:center;
-display:flex;
-flex-direction:column;
-align-items:center;
+min-height:440px;padding:85px 15px;text-align:center;
+display:flex;flex-direction:column;align-items:center;
 justify-content:center;
-background:
-linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.65)),
+background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.65)),
 url("https://chaudharyhassanofficial1-boop.github.io/hassan-top-up/Neon%20Free%20Fire%20Diamond%20Top-Up%20Shop.png")
 center/cover no-repeat;
-border-bottom:3px solid #f5a623;
+border-bottom:3px solid #f5a623
 }
-
 .tag{color:#ffb52b;font-weight:bold;letter-spacing:3px}
-.hero h1{
-font-size:48px;margin:15px 0;color:#ffb52b;
-text-shadow:0 3px 15px #000
-}
-.hero p{color:#fff;font-size:17px;text-shadow:0 2px 5px #000}
+.hero h1{font-size:48px;margin:15px 0;color:#ffb52b;text-shadow:0 3px 15px #000}
+.hero p{color:white;font-size:17px;text-shadow:0 2px 5px #000}
 .hero button{margin-top:20px;padding:15px 30px}
 
 section{padding:38px 6%;max-width:1250px;margin:auto}
@@ -68,9 +58,24 @@ background:#1c1c1c;border:1px solid #414141;
 border-radius:10px;padding:21px;text-align:center
 }
 
-.card{position:relative;overflow:hidden;transition:.2s}
-.card:hover{border-color:#ffb52b;transform:translateY(-4px)}
-.diamond-icon{font-size:34px}
+/* NEON DIAMOND CARDS */
+.card{
+position:relative;overflow:hidden;
+transition:transform .25s,border-color .25s,box-shadow .25s;
+background:linear-gradient(145deg,#202020,#111);
+}
+.card:before{
+content:"";position:absolute;inset:0;
+background:linear-gradient(120deg,transparent,rgba(255,181,43,.09),transparent);
+transform:translateX(-100%);transition:.6s
+}
+.card:hover:before{transform:translateX(100%)}
+.card:hover{
+border-color:#ffb52b;
+transform:translateY(-6px);
+box-shadow:0 0 12px rgba(255,181,43,.45),0 0 28px rgba(255,181,43,.16)
+}
+.diamond-icon{font-size:38px;filter:drop-shadow(0 0 8px #f5a623)}
 .card h3{color:#ffb52b;margin:12px 0}
 .price{font-size:21px;font-weight:bold;color:white}
 .card button{width:100%;margin-top:12px}
@@ -83,7 +88,6 @@ width:100%;padding:14px;margin:8px 0 5px;
 background:#101010;color:white;border:1px solid #555;
 border-radius:5px;font-size:15px
 }
-
 input:focus,select:focus{outline:1px solid #ffb52b;border-color:#ffb52b}
 .full{width:100%;margin-top:18px}
 .green{background:#159d56;color:white}
@@ -91,6 +95,7 @@ input:focus,select:focus{outline:1px solid #ffb52b;border-color:#ffb52b}
 .red{background:#d93636;color:white}
 .hidden{display:none!important}
 .admin{max-width:950px;margin:auto}
+
 .item{
 padding:15px;margin:12px 0;background:#101010;
 border:1px solid #383838;border-radius:7px;
@@ -100,8 +105,8 @@ overflow-wrap:anywhere;text-align:left
 .status{color:#ffce55;font-weight:bold}
 .notice{color:#aaa;font-size:13px;line-height:1.6}
 .result{
-margin-top:18px;padding:15px;background:#101010;
-border-radius:7px;overflow-wrap:anywhere
+margin-top:18px;padding:18px;background:#101010;
+border:1px solid #444;border-radius:9px;overflow-wrap:anywhere
 }
 .copy-button{background:#1678c8;color:white}
 hr{border:0;border-top:1px solid #444;margin:28px 0}
@@ -110,9 +115,47 @@ background:#080808;border-top:2px solid #f5a623;
 text-align:center;padding:30px 15px;color:#aaa
 }
 footer h3{color:#ffb52b}
-footer a{color:#ffb52b}
 #orderMsg{overflow-wrap:anywhere;line-height:1.6}
 .admin h3{text-align:left;color:#ffb52b;margin-top:25px}
+
+/* DASHBOARD STATISTICS */
+.stats{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:12px;margin:20px 0
+}
+.stat-card{
+background:linear-gradient(145deg,#252525,#111);
+border:1px solid #555;border-radius:10px;padding:18px 8px;
+text-align:center
+}
+.stat-card strong{
+display:block;font-size:30px;color:#ffb52b;margin-top:8px
+}
+.stat-card span{font-size:12px;color:#bbb}
+.stat-card.pending{border-color:#d89b25}
+.stat-card.completed{border-color:#159d56}
+.stat-card.completed strong{color:#38d77b}
+
+/* TRACKING STATUS */
+.track-status{
+display:inline-block;padding:9px 16px;
+border-radius:30px;font-weight:bold;
+background:#554019;color:#ffd36a;
+border:1px solid #ffb52b
+}
+.track-status.done{
+background:#123e29;color:#62e69a;border-color:#159d56
+}
+.track-line{
+height:7px;background:#444;border-radius:20px;
+margin:18px 0;overflow:hidden
+}
+.track-fill{
+height:100%;width:50%;background:#f5a623;
+border-radius:20px;transition:.4s
+}
+.track-fill.done{width:100%;background:#21bb69}
 
 @media(max-width:600px){
 header{padding:12px 4%}
@@ -127,6 +170,10 @@ section{padding:28px 4%}
 .card h3{font-size:15px}
 .price{font-size:18px}
 .panel{padding:16px}
+.stats{gap:7px}
+.stat-card{padding:14px 5px}
+.stat-card strong{font-size:24px}
+.stat-card span{font-size:10px}
 }
 </style>
 </head>
@@ -155,7 +202,6 @@ section{padding:28px 4%}
 <div class="panel order">
 <h2>🛒 COMPLETE YOUR ORDER</h2>
 <form id="orderForm">
-
 <label>Selected Diamond Package</label>
 <select id="package" required>
 <option value="">Select Diamonds</option>
@@ -209,8 +255,23 @@ section{padding:28px 4%}
 <div class="panel admin">
 <h2>⚙️ ADMIN DASHBOARD</h2>
 <p>Welcome, Admin!</p>
-<hr>
 
+<div class="stats">
+<div class="stat-card">
+<span>TOTAL ORDERS</span>
+<strong id="totalOrders">0</strong>
+</div>
+<div class="stat-card pending">
+<span>PENDING</span>
+<strong id="pendingOrders">0</strong>
+</div>
+<div class="stat-card completed">
+<span>COMPLETED</span>
+<strong id="completedOrders">0</strong>
+</div>
+</div>
+
+<hr>
 <h3>➕ ADD DIAMOND PACKAGE</h3>
 <label>Diamond Quantity</label>
 <input id="diamondAmount" type="number" placeholder="Diamond quantity">
@@ -240,7 +301,6 @@ section{padding:28px 4%}
 </footer>
 
 <script type="module">
-
 import {initializeApp} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
 
 import {
@@ -320,7 +380,6 @@ html+=`
 <p class="price">Rs. ${escapeHTML(p.price)}</p>
 <button onclick="selectPackage(${i})">SELECT PACKAGE</button>
 </div>`;
-
 options+=`<option value="${i}">${escapeHTML(p.diamonds)} Diamonds - Rs.${escapeHTML(p.price)}</option>`;
 });
 
@@ -390,7 +449,8 @@ el("orderSection").scrollIntoView({behavior:"smooth"});
 };
 
 window.addPackage=async function(){
-if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID)return alert("Please login as admin first.");
+if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID)
+return alert("Please login as admin first.");
 
 const d=Number(el("diamondAmount").value);
 const p=Number(el("diamondPrice").value);
@@ -450,6 +510,16 @@ alert("Delete failed: "+error.code);
 }
 };
 
+function updateStats(){
+const total=orders.length;
+const pending=orders.filter(o=>o.status==="Pending").length;
+const completed=orders.filter(o=>o.status==="Completed").length;
+
+el("totalOrders").textContent=total;
+el("pendingOrders").textContent=pending;
+el("completedOrders").textContent=completed;
+}
+
 window.loadOrders=async function(){
 if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID)return;
 
@@ -457,6 +527,7 @@ el("manageOrders").textContent="Loading orders...";
 try{
 const snapshot=await getDocs(collection(db,"orders"));
 orders=snapshot.docs.map(item=>({id:item.id,...item.data()}));
+updateStats();
 renderOrders();
 }catch(error){
 console.error(error);
@@ -528,11 +599,17 @@ result.textContent="Invalid order status.";
 return;
 }
 
+const done=data.status==="Completed";
+
 result.innerHTML=`
 <div class="result">
-<h3>ORDER STATUS</h3>
-<p>Order ID: ${escapeHTML(orderId)}</p>
-<p>Status: <b class="status">${escapeHTML(data.status)}</b></p>
+<h3>${done?"✅ ORDER COMPLETED":"⏳ ORDER PENDING"}</h3>
+<p>Order ID: <b>${escapeHTML(orderId)}</b></p>
+<div class="track-line">
+<div class="track-fill ${done?"done":""}"></div>
+</div>
+<p><span class="track-status ${done?"done":""}">${escapeHTML(data.status)}</span></p>
+<p class="notice">${done?"Your order has been marked as completed.":"Your order is being processed. Please check again later."}</p>
 </div>`;
 }catch(error){
 console.error("Tracking Error:",error);
@@ -646,7 +723,6 @@ el("orderButton").disabled=false;
 });
 
 loadPackages();
-
 </script>
 </body>
 </html>
