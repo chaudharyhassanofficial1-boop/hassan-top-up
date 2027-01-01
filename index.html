@@ -90,7 +90,7 @@ footer{text-align:center;padding:25px;background:#111a2a;color:#aaa}
 <input id="trackOrderId" placeholder="Enter Order ID">
 <button class="blue" onclick="trackOrder()">CHECK STATUS</button>
 <div id="trackResult"></div>
-<p>Customer tracking works in the same browser where you placed your order.</p>
+<p>Enter your Order ID to check whether your order is Pending or Completed.</p>
 </div>
 </section>
 
@@ -130,7 +130,7 @@ footer{text-align:center;padding:25px;background:#111a2a;color:#aaa}
 <footer>
 <h3>HASSAN TOP UP 💎</h3>
 <p>WhatsApp: 923185019561</p>
-<p>© 2026 HASSAN TOP UP</p>
+<p>© 2027 HASSAN TOP UP</p>
 </footer>
 
 <script type="module">
@@ -152,10 +152,12 @@ collection,
 getDocs,
 getDoc,
 addDoc,
+setDoc,
 updateDoc,
 deleteDoc,
 doc,
-serverTimestamp
+serverTimestamp,
+writeBatch
 } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -218,9 +220,11 @@ window.showLogin=function(){
 // LOAD PACKAGES
 
 async function loadPackages(){
+
  el("packages").textContent="Loading packages...";
 
  try{
+
   const snapshot=await getDocs(collection(db,"packages"));
 
   packages=snapshot.docs.map(item=>({
@@ -231,8 +235,10 @@ async function loadPackages(){
   renderPackages();
 
  }catch(error){
+
   console.error(error);
   el("packages").textContent="Could not load packages.";
+
  }
 }
 
@@ -256,6 +262,7 @@ function renderPackages(){
   <option value="${i}">
    ${escapeHTML(p.diamonds)} Diamonds - Rs.${escapeHTML(p.price)}
   </option>`;
+
  });
 
  el("packages").innerHTML=html||"No packages available.";
@@ -268,6 +275,7 @@ function renderPackages(){
    <button onclick="deletePackage(${i})">DELETE</button>
   </div>
  `).join("")||"No packages added yet.";
+
 }
 
 // ADMIN LOGIN
@@ -287,6 +295,7 @@ window.login=async function(){
  msg.textContent="Logging in...";
 
  try{
+
   const credential=await signInWithEmailAndPassword(
    auth,email,password
   );
@@ -300,11 +309,14 @@ window.login=async function(){
   msg.textContent="Login successful.";
 
  }catch(error){
+
   console.error(error);
   msg.textContent="Login error: "+error.code;
 
  }finally{
+
   el("loginButton").disabled=false;
+
  }
 };
 
@@ -325,6 +337,7 @@ onAuthStateChanged(auth,user=>{
   el("dashboard").classList.add("hidden");
 
  }
+
 });
 
 // LOGOUT
@@ -332,13 +345,16 @@ onAuthStateChanged(auth,user=>{
 window.logout=async function(){
 
  try{
+
   await signOut(auth);
   el("adminPass").value="";
   el("login").classList.remove("hidden");
 
  }catch(error){
+
   console.error(error);
   alert("Logout failed.");
+
  }
 };
 
@@ -352,6 +368,7 @@ window.selectPackage=function(i){
   behavior:"smooth",
   block:"center"
  });
+
 };
 
 // ADD PACKAGE
@@ -384,8 +401,10 @@ window.addPackage=async function(){
   alert("Package saved!");
 
  }catch(error){
+
   console.error(error);
-  alert("Package save failed.");
+  alert("Package save failed: "+error.code);
+
  }
 };
 
@@ -421,8 +440,10 @@ window.editPackage=async function(i){
   alert("Package updated!");
 
  }catch(error){
+
   console.error(error);
-  alert("Update failed.");
+  alert("Update failed: "+error.code);
+
  }
 };
 
@@ -444,8 +465,10 @@ window.deletePackage=async function(i){
   alert("Package deleted!");
 
  }catch(error){
+
   console.error(error);
-  alert("Delete failed.");
+  alert("Delete failed: "+error.code);
+
  }
 };
 
@@ -469,9 +492,11 @@ window.loadOrders=async function(){
   renderOrders();
 
  }catch(error){
+
   console.error(error);
   el("manageOrders").textContent=
    "Orders could not load. Check Firestore rules.";
+
  }
 };
 
@@ -497,33 +522,51 @@ function renderOrders(){
    <button onclick="setOrderStatus(${i},'Pending')">PENDING</button>
   </div>
  `).join("");
+
 }
 
-// CHANGE ORDER STATUS
+// CHANGE ORDER STATUS IN BOTH COLLECTIONS
 
 window.setOrderStatus=async function(i,status){
 
- if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID)return;
+ if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID){
+  alert("Please login as admin first.");
+  return;
+ }
 
  const item=orders[i];
 
- if(!["Pending","Completed"].includes(status))return;
+ if(!item || !["Pending","Completed"].includes(status))return;
 
  try{
 
-  await updateDoc(doc(db,"orders",item.id),{
-   status
-  });
+  const batch=writeBatch(db);
+
+  batch.update(
+   doc(db,"orders",item.id),
+   {status}
+  );
+
+  batch.set(
+   doc(db,"publicOrderStatus",item.id),
+   {status}
+  );
+
+  await batch.commit();
 
   await loadOrders();
 
+  alert("Order status updated successfully!");
+
  }catch(error){
-  console.error(error);
-  alert("Status update failed. Check Firestore rules.");
+
+  console.error("Status update error:",error);
+  alert("Status update failed: "+error.code);
+
  }
 };
 
-// CUSTOMER TRACKING
+// PUBLIC CUSTOMER TRACKING
 
 window.trackOrder=async function(){
 
@@ -539,37 +582,35 @@ window.trackOrder=async function(){
 
  try{
 
-  let user=auth.currentUser;
+  // No admin login or customer login required.
+  // Read only the public status document.
 
-  if(!user){
-   const credential=await signInAnonymously(auth);
-   user=credential.user;
-  }
-
-  const orderSnap=await getDoc(
-   doc(db,"orders",orderId)
+  const statusSnap=await getDoc(
+   doc(db,"publicOrderStatus",orderId)
   );
 
-  if(!orderSnap.exists()){
-   result.textContent="Order not found or access denied.";
+  if(!statusSnap.exists()){
+
+   result.textContent=
+    "Order status not found. Please check your Order ID.";
+
    return;
   }
 
-  const order=orderSnap.data();
-  const isAdmin=user.uid===ADMIN_UID;
+  const data=statusSnap.data();
 
-  if(!isAdmin && order.ownerUid!==user.uid){
-   result.textContent=
-    "This order belongs to another browser or account.";
+  if(!["Pending","Completed"].includes(data.status)){
+
+   result.textContent="Invalid order status.";
    return;
+
   }
 
   result.innerHTML=`
    <h3>Order Status</h3>
    <p>Order ID: ${escapeHTML(orderId)}</p>
-   <p>Diamonds: ${escapeHTML(order.diamonds)}</p>
    <p>Status:
-    <b class="status">${escapeHTML(order.status)}</b>
+    <b class="status">${escapeHTML(data.status)}</b>
    </p>
   `;
 
@@ -582,6 +623,7 @@ window.trackOrder=async function(){
    <p>${escapeHTML(error.code||"Unknown error")}</p>
    <p>${escapeHTML(error.message||"Please try again.")}</p>
   `;
+
  }
 };
 
@@ -624,6 +666,8 @@ el("orderForm").addEventListener("submit",async e=>{
 
   const customer=await ensureCustomerAuth();
 
+  // Save private order first.
+
   const orderRef=await addDoc(
    collection(db,"orders"),
    {
@@ -640,6 +684,25 @@ el("orderForm").addEventListener("submit",async e=>{
 
   const orderId=orderRef.id;
 
+  // Create public status document.
+  // It contains status only, no private customer details.
+
+  let trackingReady=true;
+
+  try{
+
+   await setDoc(
+    doc(db,"publicOrderStatus",orderId),
+    {status:"Pending"}
+   );
+
+  }catch(statusError){
+
+   trackingReady=false;
+   console.error("Public status creation error:",statusError);
+
+  }
+
   const message=`HASSAN TOP UP ORDER
 
 Order ID: ${orderId}
@@ -653,7 +716,12 @@ Payment: ${payment}`;
    <b>Order saved successfully!</b>
    <p>Your Order ID:</p>
    <b>${escapeHTML(orderId)}</b>
-   <p>Save this ID. Track your order using the same browser.</p>
+   <p>Save this ID to track your order.</p>
+   ${
+    trackingReady
+    ? '<p>Tracking status: Ready</p>'
+    : '<p style="color:#ffce55">Order saved, but tracking setup failed. Please contact the admin.</p>'
+   }
   `;
 
   el("trackOrderId").value=orderId;
