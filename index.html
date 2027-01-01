@@ -2,135 +2,312 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="google-site-verification" content="8V69IU1iSYhGNdjKDa_Kx3hCqrzzjuyNp3FbiPCjc74">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HASSAN TOP UP</title>
+<meta name="google-site-verification" content="8V69IU1iSYhGNdjKDa_Kx3hCqrzzjuyNp3FbiPCjc74">
+<meta name="theme-color" content="#101010">
+<title>HASSAN TOP UP | Free Fire Diamonds</title>
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080d18;color:white;font-family:Arial}
-header{background:#111a2a;padding:18px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #ff3434}
-.logo{font-size:23px;font-weight:bold;color:#ff4545}
-.logo span{color:#45c5ff}
-button{background:#ff3434;color:white;border:0;padding:11px 17px;border-radius:6px;cursor:pointer;margin:3px}
-button:disabled{opacity:.5}
-section{padding:30px 6%}
-.hero{text-align:center;padding:55px 10px;background:linear-gradient(130deg,#21102a,#102b49)}
-.hero h1{font-size:38px;color:#ff4545}
-h2{text-align:center}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px}
-.card,.panel{background:#162237;border:1px solid #30445f;padding:20px;border-radius:12px;text-align:center}
-.card h3{color:#45c5ff}
-.price{color:#ffce55;font-weight:bold}
-input,select{width:100%;padding:12px;margin:8px 0 15px;background:#0b1424;color:white;border:1px solid #40516a;border-radius:5px}
-.order{max-width:500px;margin:auto}
-.admin{max-width:850px;margin:25px auto}
-.hidden{display:none}
-.item{padding:12px;margin:10px 0;background:#0c1728;border-radius:7px;overflow-wrap:anywhere}
-.green{background:#159d56}
-.blue{background:#1678c8}
-footer{text-align:center;padding:25px;background:#111a2a;color:#aaa}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ background:#101010;
+ color:#fff;
+ font-family:Arial,sans-serif;
+}
+header{
+ position:sticky;
+ top:0;
+ z-index:100;
+ background:#080808;
+ min-height:72px;
+ padding:12px 6%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ border-bottom:2px solid #f5a623;
+}
+.logo{font-size:23px;font-weight:900;color:#ffb52b}
+.logo span{color:#fff}
+button{
+ background:#f5a623;
+ color:#111;
+ border:0;
+ padding:12px 18px;
+ border-radius:5px;
+ cursor:pointer;
+ font-weight:bold;
+ margin:3px;
+}
+button:hover{filter:brightness(1.12)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.hero{
+ min-height:350px;
+ padding:75px 15px;
+ text-align:center;
+ background:
+ linear-gradient(110deg,rgba(0,0,0,.92),rgba(80,35,0,.72)),
+ radial-gradient(circle at 75% 30%,#8d4712,#151515 65%);
+ border-bottom:3px solid #f5a623;
+}
+.hero .tag{
+ color:#ffb52b;
+ font-weight:bold;
+ letter-spacing:3px;
+}
+.hero h1{
+ font-size:48px;
+ margin:15px 0;
+ color:#ffb52b;
+ text-shadow:0 3px 15px #000;
+}
+.hero p{color:#eee;font-size:17px}
+.hero button{margin-top:20px;padding:15px 30px}
+section{padding:38px 6%;max-width:1250px;margin:auto}
+h2{
+ text-align:center;
+ color:#ffb52b;
+ margin:0 0 25px;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(175px,1fr));
+ gap:16px;
+}
+.card,.panel{
+ background:#1c1c1c;
+ border:1px solid #414141;
+ border-radius:10px;
+ padding:21px;
+ text-align:center;
+}
+.card{
+ position:relative;
+ overflow:hidden;
+ transition:.2s;
+}
+.card:hover{
+ border-color:#ffb52b;
+ transform:translateY(-4px);
+}
+.diamond-icon{font-size:30px}
+.card h3{color:#ffb52b;margin:12px 0}
+.price{font-size:21px;font-weight:bold;color:#fff}
+.card button{width:100%;margin-top:12px}
+.order{max-width:560px;margin:auto}
+label{
+ display:block;
+ text-align:left;
+ margin-top:14px;
+ color:#ddd;
+ font-size:14px;
+}
+input,select{
+ width:100%;
+ padding:14px;
+ margin:8px 0 5px;
+ background:#101010;
+ color:#fff;
+ border:1px solid #555;
+ border-radius:5px;
+ font-size:15px;
+}
+input:focus,select:focus{
+ outline:1px solid #ffb52b;
+ border-color:#ffb52b;
+}
+.full{width:100%;margin-top:18px}
+.green{background:#159d56;color:white}
+.blue{background:#1678c8;color:white}
+.red{background:#d93636;color:white}
+.hidden{display:none!important}
+.admin{max-width:950px;margin:auto}
+.item{
+ padding:15px;
+ margin:12px 0;
+ background:#101010;
+ border:1px solid #383838;
+ border-radius:7px;
+ overflow-wrap:anywhere;
+ text-align:left;
+}
+.item p{line-height:1.5}
 .status{color:#ffce55;font-weight:bold}
+.notice{color:#aaa;font-size:13px;line-height:1.6}
+.result{
+ margin-top:18px;
+ padding:15px;
+ background:#101010;
+ border-radius:7px;
+ overflow-wrap:anywhere;
+}
+.copy-button{background:#1678c8;color:white}
+hr{border:0;border-top:1px solid #444;margin:28px 0}
+footer{
+ background:#080808;
+ border-top:2px solid #f5a623;
+ text-align:center;
+ padding:30px 15px;
+ color:#aaa;
+}
+footer h3{color:#ffb52b}
+footer a{color:#ffb52b}
+#orderMsg{overflow-wrap:anywhere;line-height:1.6}
+.admin h3{text-align:left;color:#ffb52b;margin-top:25px}
+@media(max-width:600px){
+ header{padding:12px 4%}
+ .logo{font-size:18px}
+ header button{padding:10px}
+ .hero{padding:60px 12px}
+ .hero h1{font-size:34px}
+ .hero p{font-size:15px}
+ section{padding:28px 4%}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .card{padding:13px}
+ .card h3{font-size:15px}
+ .price{font-size:18px}
+ .panel{padding:16px}
+}
 </style>
 </head>
 
 <body>
 
 <header>
-<div class="logo">HASSAN <span>TOP UP 💎</span></div>
-<button onclick="showLogin()">ADMIN LOGIN</button>
+ <div class="logo">HASSAN <span>TOP UP 💎</span></div>
+ <button onclick="showLogin()">ADMIN LOGIN</button>
 </header>
 
 <div class="hero">
-<h1>HASSAN TOP UP</h1>
-<p>FREE FIRE DIAMONDS STORE</p>
-<p>Fast & Easy Order System</p>
+ <div class="tag">WELCOME TO HASSAN TOP UP</div>
+ <h1>FREE FIRE DIAMONDS</h1>
+ <p>YOUR DIAMOND TOP UP STORE</p>
+ <p>Fast & Easy Order System</p>
+ <button onclick="document.getElementById('packagesSection').scrollIntoView({behavior:'smooth'})">
+  BUY DIAMONDS
+ </button>
 </div>
 
-<section>
-<h2>💎 DIAMOND PACKAGES</h2>
-<div class="grid" id="packages">Loading packages...</div>
+<section id="packagesSection">
+ <h2>💎 SELECT YOUR DIAMONDS</h2>
+ <div class="grid" id="packages">Loading packages...</div>
 </section>
 
-<section>
-<div class="panel order">
-<h2>PLACE YOUR ORDER</h2>
-<form id="orderForm">
+<section id="orderSection">
+ <div class="panel order">
+  <h2>🛒 COMPLETE YOUR ORDER</h2>
 
-<label>Selected Package</label>
-<select id="package" required>
-<option value="">Select Diamonds</option>
-</select>
+  <form id="orderForm">
 
-<label>Free Fire UID</label>
-<input id="uid" placeholder="Enter Player UID" inputmode="numeric" required>
+   <label>Selected Diamond Package</label>
+   <select id="package" required>
+    <option value="">Select Diamonds</option>
+   </select>
 
-<label>Player Name</label>
-<input id="player" placeholder="Player Name" required>
+   <label>Free Fire Player UID</label>
+   <input id="uid" placeholder="Enter your Player UID" inputmode="numeric" required>
 
-<label>Payment Method</label>
-<select id="payment" required>
-<option value="">Select Payment</option>
-<option>Easypaisa</option>
-<option>JazzCash</option>
-<option>Bank Transfer</option>
-</select>
+   <label>Player Name</label>
+   <input id="player" placeholder="Enter Player Name" required>
 
-<button class="green" id="orderButton" type="submit">ORDER ON WHATSAPP</button>
-<p id="orderMsg"></p>
-</form>
-</div>
+   <label>Payment Method</label>
+   <select id="payment" required>
+    <option value="">Choose Payment Method</option>
+    <option>Easypaisa</option>
+    <option>JazzCash</option>
+    <option>Bank Transfer</option>
+   </select>
+
+   <button class="green full" id="orderButton" type="submit">
+    CONFIRM ORDER
+   </button>
+
+   <div id="orderMsg"></div>
+  </form>
+
+  <p class="notice">
+   Please check your Player UID and package before submitting your order.
+  </p>
+ </div>
 </section>
 
-<section>
-<div class="panel order">
-<h2>🔎 TRACK MY ORDER</h2>
-<label>Order ID</label>
-<input id="trackOrderId" placeholder="Enter Order ID">
-<button class="blue" onclick="trackOrder()">CHECK STATUS</button>
-<div id="trackResult"></div>
-<p>Enter your Order ID to check whether your order is Pending or Completed.</p>
-</div>
+<section id="trackingSection">
+ <div class="panel order">
+  <h2>🔎 TRACK YOUR ORDER</h2>
+
+  <label>Enter Your Order ID</label>
+  <input id="trackOrderId" placeholder="Enter Order ID">
+
+  <button class="blue full" id="trackButton" onclick="trackOrder()">
+   CHECK STATUS
+  </button>
+
+  <div id="trackResult"></div>
+
+  <p class="notice">
+   Enter your Order ID to check whether your order is Pending or Completed.
+  </p>
+ </div>
 </section>
 
 <section id="login" class="hidden">
-<div class="panel order">
-<h2>🔐 ADMIN LOGIN</h2>
-<input id="adminEmail" type="email" placeholder="Admin Email">
-<input id="adminPass" type="password" placeholder="Password">
-<button id="loginButton" onclick="login()">LOGIN</button>
-<p id="loginMsg"></p>
-</div>
+ <div class="panel order">
+  <h2>🔐 ADMIN LOGIN</h2>
+
+  <label>Admin Email</label>
+  <input id="adminEmail" type="email" placeholder="Admin Email">
+
+  <label>Password</label>
+  <input id="adminPass" type="password" placeholder="Password">
+
+  <button id="loginButton" class="full" onclick="login()">LOGIN</button>
+  <p id="loginMsg"></p>
+ </div>
 </section>
 
 <section id="dashboard" class="hidden">
-<div class="panel admin">
-<h2>⚙️ ADMIN DASHBOARD</h2>
-<p>Welcome, Admin!</p>
+ <div class="panel admin">
 
-<h3>ADD DIAMOND PACKAGE</h3>
-<input id="diamondAmount" type="number" placeholder="Diamond quantity">
-<input id="diamondPrice" type="number" placeholder="Price in PKR">
-<button onclick="addPackage()">ADD PACKAGE</button>
+  <h2>⚙️ ADMIN DASHBOARD</h2>
+  <p>Welcome, Admin!</p>
 
-<h3>MANAGE PACKAGES</h3>
-<div id="managePackages"></div>
+  <hr>
 
-<hr>
+  <h3>➕ ADD DIAMOND PACKAGE</h3>
 
-<h3>📦 CUSTOMER ORDERS</h3>
-<button class="blue" onclick="loadOrders()">REFRESH ORDERS</button>
-<div id="manageOrders">Loading orders...</div>
+  <label>Diamond Quantity</label>
+  <input id="diamondAmount" type="number" placeholder="Diamond quantity">
 
-<button onclick="logout()">LOGOUT</button>
-</div>
+  <label>Price in PKR</label>
+  <input id="diamondPrice" type="number" placeholder="Price in PKR">
+
+  <button onclick="addPackage()">ADD PACKAGE</button>
+
+  <hr>
+
+  <h3>📦 MANAGE PACKAGES</h3>
+  <div id="managePackages"></div>
+
+  <hr>
+
+  <h3>📋 CUSTOMER ORDERS</h3>
+  <button class="blue" onclick="loadOrders()">REFRESH ORDERS</button>
+
+  <div id="manageOrders">Loading orders...</div>
+
+  <hr>
+  <button class="red" onclick="logout()">LOGOUT</button>
+
+ </div>
 </section>
 
 <footer>
-<h3>HASSAN TOP UP 💎</h3>
-<p>WhatsApp: 923185019561</p>
-<p>© 2027 HASSAN TOP UP</p>
+ <h3>HASSAN TOP UP 💎</h3>
+ <p>Free Fire Diamond Top Up Store</p>
+ <p>WhatsApp: 923185019561</p>
+ <p>© 2027 HASSAN TOP UP</p>
 </footer>
 
 <script type="module">
@@ -139,29 +316,29 @@ import {initializeApp}
 from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
 
 import {
-getAuth,
-signInWithEmailAndPassword,
-signInAnonymously,
-signOut,
-onAuthStateChanged
+ getAuth,
+ signInWithEmailAndPassword,
+ signInAnonymously,
+ signOut,
+ onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
 
 import {
-getFirestore,
-collection,
-getDocs,
-getDoc,
-addDoc,
-setDoc,
-updateDoc,
-deleteDoc,
-doc,
-serverTimestamp,
-writeBatch
+ getFirestore,
+ collection,
+ getDocs,
+ getDoc,
+ addDoc,
+ setDoc,
+ updateDoc,
+ deleteDoc,
+ doc,
+ serverTimestamp,
+ writeBatch
 } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
 
 const firebaseConfig = {
- apiKey: "AIzaSyCKQvHcPWzdHimwuCSlsL8nD556dyo_6pU",
+ apiKey: "AIzaSyCKqVhC4PWzdHimwuCSlsL8nD556dyo_6pU",
  authDomain: "hassan-top-up.firebaseapp.com",
  projectId: "hassan-top-up",
  storageBucket: "hassan-top-up.firebasestorage.app",
@@ -174,6 +351,7 @@ const auth=getAuth(app);
 const db=getFirestore(app);
 
 const ADMIN_UID="WOi6Kxizs4ctcIlGBK6juRgGB8l2";
+const WHATSAPP_NUMBER="923185019561";
 
 let packages=[];
 let orders=[];
@@ -184,11 +362,11 @@ function el(id){
 
 function escapeHTML(value){
  return String(value??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;",
- "<":"&lt;",
- ">":"&gt;",
- '"':"&quot;",
- "'":"&#39;"
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
  }[c]));
 }
 
@@ -213,8 +391,13 @@ async function ensureCustomerAuth(){
 // SHOW ADMIN LOGIN
 
 window.showLogin=function(){
+
  el("login").classList.remove("hidden");
- el("login").scrollIntoView({behavior:"smooth"});
+
+ el("login").scrollIntoView({
+  behavior:"smooth"
+ });
+
 };
 
 // LOAD PACKAGES
@@ -237,9 +420,11 @@ async function loadPackages(){
  }catch(error){
 
   console.error(error);
+
   el("packages").textContent="Could not load packages.";
 
  }
+
 }
 
 // DISPLAY PACKAGES
@@ -253,9 +438,10 @@ function renderPackages(){
 
   html+=`
   <div class="card">
-   <h3>💎 ${escapeHTML(p.diamonds)} Diamonds</h3>
+   <div class="diamond-icon">💎</div>
+   <h3>${escapeHTML(p.diamonds)} Diamonds</h3>
    <p class="price">Rs. ${escapeHTML(p.price)}</p>
-   <button onclick="selectPackage(${i})">SELECT</button>
+   <button onclick="selectPackage(${i})">SELECT PACKAGE</button>
   </div>`;
 
   options+=`
@@ -266,13 +452,15 @@ function renderPackages(){
  });
 
  el("packages").innerHTML=html||"No packages available.";
+
  el("package").innerHTML=options;
 
  el("managePackages").innerHTML=packages.map((p,i)=>`
   <div class="item">
-   ${escapeHTML(p.diamonds)} Diamonds - Rs.${escapeHTML(p.price)}
+   <b>${escapeHTML(p.diamonds)} Diamonds</b>
+   <p>Price: Rs. ${escapeHTML(p.price)}</p>
    <button onclick="editPackage(${i})">EDIT</button>
-   <button onclick="deletePackage(${i})">DELETE</button>
+   <button class="red" onclick="deletePackage(${i})">DELETE</button>
   </div>
  `).join("")||"No packages added yet.";
 
@@ -301,8 +489,11 @@ window.login=async function(){
   );
 
   if(credential.user.uid!==ADMIN_UID){
+
    await signOut(auth);
+
    msg.textContent="This account is not an authorized admin.";
+
    return;
   }
 
@@ -311,6 +502,7 @@ window.login=async function(){
  }catch(error){
 
   console.error(error);
+
   msg.textContent="Login error: "+error.code;
 
  }finally{
@@ -318,6 +510,7 @@ window.login=async function(){
   el("loginButton").disabled=false;
 
  }
+
 };
 
 // AUTH CHECK
@@ -327,6 +520,7 @@ onAuthStateChanged(auth,user=>{
  if(user && user.uid===ADMIN_UID){
 
   el("login").classList.add("hidden");
+
   el("dashboard").classList.remove("hidden");
 
   loadPackages();
@@ -347,15 +541,18 @@ window.logout=async function(){
  try{
 
   await signOut(auth);
+
   el("adminPass").value="";
   el("login").classList.remove("hidden");
 
  }catch(error){
 
   console.error(error);
+
   alert("Logout failed.");
 
  }
+
 };
 
 // SELECT PACKAGE
@@ -364,9 +561,8 @@ window.selectPackage=function(i){
 
  el("package").value=String(i);
 
- el("package").scrollIntoView({
-  behavior:"smooth",
-  block:"center"
+ el("orderSection").scrollIntoView({
+  behavior:"smooth"
  });
 
 };
@@ -398,14 +594,17 @@ window.addPackage=async function(){
   el("diamondPrice").value="";
 
   await loadPackages();
+
   alert("Package saved!");
 
  }catch(error){
 
   console.error(error);
+
   alert("Package save failed: "+error.code);
 
  }
+
 };
 
 // EDIT PACKAGE
@@ -437,14 +636,17 @@ window.editPackage=async function(i){
   });
 
   await loadPackages();
+
   alert("Package updated!");
 
  }catch(error){
 
   console.error(error);
+
   alert("Update failed: "+error.code);
 
  }
+
 };
 
 // DELETE PACKAGE
@@ -462,14 +664,17 @@ window.deletePackage=async function(i){
   await deleteDoc(doc(db,"packages",item.id));
 
   await loadPackages();
+
   alert("Package deleted!");
 
  }catch(error){
 
   console.error(error);
+
   alert("Delete failed: "+error.code);
 
  }
+
 };
 
 // LOAD CUSTOMER ORDERS
@@ -494,10 +699,12 @@ window.loadOrders=async function(){
  }catch(error){
 
   console.error(error);
+
   el("manageOrders").textContent=
    "Orders could not load. Check Firestore rules.";
 
  }
+
 };
 
 // DISPLAY ORDERS
@@ -505,27 +712,43 @@ window.loadOrders=async function(){
 function renderOrders(){
 
  if(!orders.length){
+
   el("manageOrders").textContent="No customer orders yet.";
+
   return;
  }
 
  el("manageOrders").innerHTML=orders.map((o,i)=>`
   <div class="item">
+
    <b>Order ID: ${escapeHTML(o.id)}</b>
+
    <p>UID: ${escapeHTML(o.uid)}</p>
    <p>Player: ${escapeHTML(o.player)}</p>
    <p>Diamonds: ${escapeHTML(o.diamonds)}</p>
    <p>Price: Rs. ${escapeHTML(o.price)}</p>
    <p>Payment: ${escapeHTML(o.payment)}</p>
-   <p>Status: <span class="status">${escapeHTML(o.status)}</span></p>
-   <button class="green" onclick="setOrderStatus(${i},'Completed')">COMPLETED</button>
-   <button onclick="setOrderStatus(${i},'Pending')">PENDING</button>
+
+   <p>Status:
+    <span class="status">${escapeHTML(o.status)}</span>
+   </p>
+
+   <button class="green"
+    onclick="setOrderStatus(${i},'Completed')">
+    COMPLETED
+   </button>
+
+   <button
+    onclick="setOrderStatus(${i},'Pending')">
+    PENDING
+   </button>
+
   </div>
  `).join("");
 
 }
 
-// CHANGE ORDER STATUS IN BOTH COLLECTIONS
+// UPDATE ORDER STATUS
 
 window.setOrderStatus=async function(i,status){
 
@@ -536,7 +759,7 @@ window.setOrderStatus=async function(i,status){
 
  const item=orders[i];
 
- if(!item || !["Pending","Completed"].includes(status))return;
+ if(!item||!["Pending","Completed"].includes(status))return;
 
  try{
 
@@ -561,12 +784,14 @@ window.setOrderStatus=async function(i,status){
  }catch(error){
 
   console.error("Status update error:",error);
+
   alert("Status update failed: "+error.code);
 
  }
+
 };
 
-// PUBLIC CUSTOMER TRACKING
+// PUBLIC ORDER TRACKING
 
 window.trackOrder=async function(){
 
@@ -574,16 +799,16 @@ window.trackOrder=async function(){
  const result=el("trackResult");
 
  if(!orderId){
+
   result.textContent="Please enter Order ID.";
+
   return;
  }
 
+ el("trackButton").disabled=true;
  result.textContent="Checking order...";
 
  try{
-
-  // No admin login or customer login required.
-  // Read only the public status document.
 
   const statusSnap=await getDoc(
    doc(db,"publicOrderStatus",orderId)
@@ -602,16 +827,18 @@ window.trackOrder=async function(){
   if(!["Pending","Completed"].includes(data.status)){
 
    result.textContent="Invalid order status.";
-   return;
 
+   return;
   }
 
   result.innerHTML=`
-   <h3>Order Status</h3>
-   <p>Order ID: ${escapeHTML(orderId)}</p>
-   <p>Status:
-    <b class="status">${escapeHTML(data.status)}</b>
-   </p>
+   <div class="result">
+    <h3>ORDER STATUS</h3>
+    <p>Order ID: ${escapeHTML(orderId)}</p>
+    <p>Status:
+     <b class="status">${escapeHTML(data.status)}</b>
+    </p>
+   </div>
   `;
 
  }catch(error){
@@ -624,7 +851,30 @@ window.trackOrder=async function(){
    <p>${escapeHTML(error.message||"Please try again.")}</p>
   `;
 
+ }finally{
+
+  el("trackButton").disabled=false;
+
  }
+
+};
+
+// COPY ORDER ID
+
+window.copyOrderId=async function(id){
+
+ try{
+
+  await navigator.clipboard.writeText(id);
+
+  alert("Order ID copied!");
+
+ }catch(error){
+
+  prompt("Copy your Order ID:",id);
+
+ }
+
 };
 
 // CUSTOMER ORDER SUBMISSION
@@ -659,14 +909,11 @@ el("orderForm").addEventListener("submit",async e=>{
  el("orderButton").disabled=true;
  el("orderMsg").textContent="Saving your order...";
 
- // Open WhatsApp window immediately to avoid popup blocking.
  const whatsappWindow=window.open("about:blank","_blank");
 
  try{
 
   const customer=await ensureCustomerAuth();
-
-  // Save private order first.
 
   const orderRef=await addDoc(
    collection(db,"orders"),
@@ -684,9 +931,6 @@ el("orderForm").addEventListener("submit",async e=>{
 
   const orderId=orderRef.id;
 
-  // Create public status document.
-  // It contains status only, no private customer details.
-
   let trackingReady=true;
 
   try{
@@ -699,6 +943,7 @@ el("orderForm").addEventListener("submit",async e=>{
   }catch(statusError){
 
    trackingReady=false;
+
    console.error("Public status creation error:",statusError);
 
   }
@@ -713,30 +958,42 @@ Price: Rs.${p.price}
 Payment: ${payment}`;
 
   el("orderMsg").innerHTML=`
-   <b>Order saved successfully!</b>
-   <p>Your Order ID:</p>
-   <b>${escapeHTML(orderId)}</b>
-   <p>Save this ID to track your order.</p>
-   ${
-    trackingReady
-    ? '<p>Tracking status: Ready</p>'
-    : '<p style="color:#ffce55">Order saved, but tracking setup failed. Please contact the admin.</p>'
-   }
+   <div class="result">
+    <h3 style="color:#27d66b">✅ ORDER SAVED!</h3>
+
+    <p>Your Order ID:</p>
+
+    <b>${escapeHTML(orderId)}</b>
+
+    <br>
+
+    <button class="copy-button"
+     onclick="copyOrderId('${escapeHTML(orderId)}')">
+     COPY ORDER ID
+    </button>
+
+    <p>Save this ID to track your order.</p>
+
+    <p>
+     Tracking:
+     <b class="status">${trackingReady?"Ready":"Please contact admin"}</b>
+    </p>
+   </div>
   `;
 
   el("trackOrderId").value=orderId;
 
-  if(whatsappWindow && !whatsappWindow.closed){
+  if(whatsappWindow&&!whatsappWindow.closed){
 
    whatsappWindow.location.href=
-    "https://wa.me/923185019561?text="+
-    encodeURIComponent(message);
+    "https://wa.me/"+WHATSAPP_NUMBER+
+    "?text="+encodeURIComponent(message);
 
   }else{
 
    el("orderMsg").innerHTML+=`
     <p>WhatsApp could not open automatically.
-    Your order is saved. Please contact us on WhatsApp.</p>
+    Contact us at ${WHATSAPP_NUMBER}.</p>
    `;
 
   }
@@ -745,16 +1002,16 @@ Payment: ${payment}`;
 
  }catch(error){
 
-  if(whatsappWindow && !whatsappWindow.closed){
+  if(whatsappWindow&&!whatsappWindow.closed){
    whatsappWindow.close();
   }
 
   console.error("Order save error:",error);
 
   el("orderMsg").innerHTML=`
-   <b style="color:#ff4545">Order Error</b><br>
-   ${escapeHTML(error.code||"Unknown error")}<br>
-   ${escapeHTML(error.message||"Please try again.")}
+   <b style="color:#ff4545">ORDER ERROR</b>
+   <p>${escapeHTML(error.code||"Unknown error")}</p>
+   <p>${escapeHTML(error.message||"Please try again.")}</p>
   `;
 
  }finally{
@@ -765,7 +1022,7 @@ Payment: ${payment}`;
 
 });
 
-// START
+// START WEBSITE
 
 loadPackages();
 
