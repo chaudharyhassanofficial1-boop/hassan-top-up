@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://chaudharyhassanofficial1-boop.github.io/hassan-top-up/sitemap.xml
