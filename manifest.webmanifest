@@ -1,26 +1,26 @@
 {
-  "background_color": "#000000",
-  "description": "Free Fire Diamonds and Membership Top-Up in Pakistan.",
-  "dir": "ltr",
-  "display": "standalone",
+  "id": "/hassan-top-up/",
   "name": "HASSAN TOP UP",
-  "orientation": "any",
-  "scope": "/",
   "short_name": "HASSAN TOP UP",
-  "start_url": "/",
+  "description": "Free Fire Diamonds and Membership Top-Up in Pakistan.",
+  "start_url": "/hassan-top-up/",
+  "scope": "/hassan-top-up/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#000000",
   "theme_color": "#101010",
   "icons": [
     {
-      "src": "https://chaudharyhassanofficial1-boop.github.io/hassan-top-up/Neon Free Fire Diamond Top-Up Shop.png",
-      "isSquare": false,
-      "isPng": true,
-      "isWebp": false,
-      "isJpg": false,
-      "width": 0,
-      "is512x512": false,
-      "is256x256": false,
-      "is192x192": false
+      "src": "/hassan-top-up/launchericon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/hassan-top-up/launchericon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
     }
-  ],
-  "id": "/hassan-top-up/"
+  ]
 }
