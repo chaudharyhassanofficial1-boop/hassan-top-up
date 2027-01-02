@@ -1,36 +1,26 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="manifest" href="/hassan-top-up/manifest.webmanifest">
+<link rel="manifest" href="/hassan-top-up/manifest.webmanifest">
 <meta name="google-site-verification" content="8V69IU1iSYhGNdjKDa_Kx3hCqrzzjuyNp3FbiPCjc74">
-
 <meta name="theme-color" content="#101010">
 <meta name="description" content="HASSAN TOP UP - Explore Free Fire Diamonds, Weekly Membership and Monthly Membership top-up options in Pakistan.">
 <meta name="robots" content="index, follow">
-
 <link rel="canonical" href="https://chaudharyhassanofficial1-boop.github.io/hassan-top-up/">
-
 <meta property="og:title" content="HASSAN TOP UP | Free Fire Diamonds & Membership">
 <meta property="og:description" content="Free Fire Diamonds and Membership Top-Up in Pakistan.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://chaudharyhassanofficial1-boop.github.io/hassan-top-up/">
 <meta property="og:image" content="https://chaudharyhassanofficial1-boop.github.io/hassan-top-up/Neon%20Free%20Fire%20Diamond%20Top-Up%20Shop.png">
-
 <title>HASSAN TOP UP | Free Fire Diamonds & Membership Pakistan</title>
 
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:#101010;color:#fff;font-family:Arial,sans-serif}
-
-#loader{
-position:fixed;inset:0;z-index:9999;background:#080808;
-display:flex;align-items:center;justify-content:center;
-flex-direction:column;transition:opacity .6s,visibility .6s
-}
+#loader{position:fixed;inset:0;z-index:9999;background:#080808;display:flex;align-items:center;justify-content:center;flex-direction:column;transition:opacity .6s,visibility .6s}
 #loader.hide{opacity:0;visibility:hidden}
 .loader-logo{font-size:30px;font-weight:900;color:#ffb52b;text-shadow:0 0 15px #ff9d00}
 .loader-logo span{color:white}
@@ -39,108 +29,48 @@ flex-direction:column;transition:opacity .6s,visibility .6s
 .loader-bar:after{content:"";display:block;width:45%;height:100%;background:#ffb52b;animation:move 1s infinite ease-in-out}
 @keyframes spin{to{transform:rotateY(360deg)}}
 @keyframes move{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
-
-header{
-position:sticky;top:0;z-index:100;background:#080808;
-min-height:72px;padding:12px 6%;display:flex;
-align-items:center;justify-content:space-between;
-border-bottom:2px solid #f5a623
-}
+header{position:sticky;top:0;z-index:100;background:#080808;min-height:72px;padding:12px 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #f5a623}
 .logo{font-size:23px;font-weight:900;color:#ffb52b}
 .logo span{color:white}
-
-button{
-background:linear-gradient(135deg,#ffc04a,#f5a623);
-color:#111;border:1px solid #ffc45c;
-padding:12px 18px;border-radius:6px;
-cursor:pointer;font-weight:bold;margin:3px;
-transition:transform .25s,box-shadow .25s
-}
+button{background:linear-gradient(135deg,#ffc04a,#f5a623);color:#111;border:1px solid #ffc45c;padding:12px 18px;border-radius:6px;cursor:pointer;font-weight:bold;margin:3px;transition:transform .25s,box-shadow .25s}
 button:hover{transform:translateY(-3px);box-shadow:0 0 18px #ffb52b}
 button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 button:focus-visible{outline:2px solid white;outline-offset:3px}
-
-.hero{
-min-height:440px;padding:85px 15px;text-align:center;
-display:flex;flex-direction:column;align-items:center;
-justify-content:center;
-background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.65)),
-url("https://chaudharyhassanofficial1-boop.github.io/hassan-top-up/Neon%20Free%20Fire%20Diamond%20Top-Up%20Shop.png")
-center/cover no-repeat;border-bottom:3px solid #f5a623
-}
+.hero{min-height:440px;padding:85px 15px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.65)),url("https://chaudharyhassanofficial1-boop.github.io/hassan-top-up/Neon%20Free%20Fire%20Diamond%20Top-Up%20Shop.png") center/cover no-repeat;border-bottom:3px solid #f5a623}
 .tag{color:#ffb52b;font-weight:bold;letter-spacing:3px}
 .hero h1{font-size:48px;margin:15px 0;color:#ffb52b;text-shadow:0 3px 15px #000}
 .hero p{color:white;font-size:17px;text-shadow:0 2px 5px #000}
 .hero button{margin-top:20px;padding:15px 30px}
-
 section{padding:38px 6%;max-width:1250px;margin:auto}
 h2{text-align:center;color:#ffb52b;margin:0 0 25px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:16px}
 .card,.panel{background:#1c1c1c;border:1px solid #414141;border-radius:10px;padding:21px;text-align:center}
-
-.card{
-position:relative;overflow:hidden;
-transition:transform .25s,border-color .25s,box-shadow .25s;
-background:linear-gradient(145deg,#202020,#111)
-}
+.card{position:relative;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s;background:linear-gradient(145deg,#202020,#111)}
 .card:hover{border-color:#ffb52b;transform:translateY(-6px);box-shadow:0 0 20px #ffb52b}
 .diamond-icon{font-size:38px;filter:drop-shadow(0 0 8px #f5a623)}
 .card h3{color:#ffb52b;margin:12px 0}
 .price{font-size:21px;font-weight:bold;color:white}
 .card button{width:100%;margin-top:12px}
-
-.membership-grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
-gap:22px;max-width:850px;margin:auto
-}
-.membership-card{
-position:relative;overflow:hidden;
-background:linear-gradient(155deg,#30230d 0%,#17130d 45%,#101010 100%);
-border:1px solid #c88b24;border-radius:15px;
-padding:0 22px 23px;text-align:center;
-transition:.3s;box-shadow:0 5px 22px rgba(0,0,0,.4)
-}
+.membership-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px;max-width:850px;margin:auto}
+.membership-card{position:relative;overflow:hidden;background:linear-gradient(155deg,#30230d 0%,#17130d 45%,#101010 100%);border:1px solid #c88b24;border-radius:15px;padding:0 22px 23px;text-align:center;transition:.3s;box-shadow:0 5px 22px rgba(0,0,0,.4)}
 .membership-card:hover{transform:translateY(-7px);border-color:#ffd36a;box-shadow:0 0 25px rgba(255,181,43,.3)}
-.membership-top{
-margin:0 -22px 18px;padding:19px 10px;
-background:linear-gradient(120deg,#684510,#d99a2d,#684510);
-color:#fff;font-weight:900;letter-spacing:2px;font-size:14px;text-shadow:0 2px 5px #000
-}
+.membership-top{margin:0 -22px 18px;padding:19px 10px;background:linear-gradient(120deg,#684510,#d99a2d,#684510);color:#fff;font-weight:900;letter-spacing:2px;font-size:14px;text-shadow:0 2px 5px #000}
 .membership-icon{font-size:53px;margin:12px 0;filter:drop-shadow(0 0 12px #ffb52b)}
 .membership-card h3{font-size:22px;color:#ffd36a;margin:8px 0 15px}
 .total-diamonds{font-size:37px;font-weight:900;color:#fff;text-shadow:0 0 15px #eaa32c;margin:12px 0 3px}
 .total-label{font-size:11px;color:#ffca62;letter-spacing:2px;font-weight:bold}
 .membership-price{font-size:29px;font-weight:900;color:#ffd36a;margin:17px 0}
-.membership-details{
-background:rgba(0,0,0,.38);border:1px solid rgba(255,190,75,.2);
-border-radius:9px;padding:13px;margin:17px 0;text-align:left
-}
-.membership-detail{
-display:flex;justify-content:space-between;align-items:center;gap:8px;
-padding:10px 2px;border-bottom:1px solid rgba(255,255,255,.1);font-size:13px
-}
+.membership-details{background:rgba(0,0,0,.38);border:1px solid rgba(255,190,75,.2);border-radius:9px;padding:13px;margin:17px 0;text-align:left}
+.membership-detail{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 2px;border-bottom:1px solid rgba(255,255,255,.1);font-size:13px}
 .membership-detail:last-child{border-bottom:0}
 .membership-detail span{color:#ccc}
 .membership-detail strong{color:#ffd36a;text-align:right}
-.membership-card button{
-width:100%;margin:5px 0 0;padding:15px;font-size:14px;letter-spacing:1px;
-background:linear-gradient(120deg,#ffda78,#e69a20,#ffda78);
-box-shadow:0 0 12px rgba(255,181,43,.15)
-}
+.membership-card button{width:100%;margin:5px 0 0;padding:15px;font-size:14px;letter-spacing:1px;background:linear-gradient(120deg,#ffda78,#e69a20,#ffda78);box-shadow:0 0 12px rgba(255,181,43,.15)}
 .membership-note{text-align:center;font-size:12px;line-height:1.6;color:#aaa;margin-top:18px}
-.membership-order-summary{
-background:#151515;border:1px solid #9b702b;border-radius:8px;
-padding:13px;margin:15px 0;text-align:left;line-height:1.8
-}
-
+.membership-order-summary{background:#151515;border:1px solid #9b702b;border-radius:8px;padding:13px;margin:15px 0;text-align:left;line-height:1.8}
 .order{max-width:560px;margin:auto}
 label{display:block;text-align:left;margin-top:14px;color:#ddd;font-size:14px}
-input,select{
-width:100%;padding:14px;margin:8px 0 5px;
-background:#101010;color:white;border:1px solid #555;
-border-radius:5px;font-size:15px
-}
+input,select{width:100%;padding:14px;margin:8px 0 5px;background:#101010;color:white;border:1px solid #555;border-radius:5px;font-size:15px}
 input:focus,select:focus{outline:1px solid #ffb52b;border-color:#ffb52b}
 .full{width:100%;margin-top:18px}
 .green{background:linear-gradient(135deg,#20bd70,#118447);color:white;border-color:#28d982}
@@ -148,11 +78,7 @@ input:focus,select:focus{outline:1px solid #ffb52b;border-color:#ffb52b}
 .red{background:linear-gradient(135deg,#f04b4b,#b91f1f);color:white;border-color:#f04b4b}
 .hidden{display:none!important}
 .admin{max-width:950px;margin:auto}
-.item{
-padding:15px;margin:12px 0;background:#101010;
-border:1px solid #383838;border-radius:7px;
-overflow-wrap:anywhere;text-align:left
-}
+.item{padding:15px;margin:12px 0;background:#101010;border:1px solid #383838;border-radius:7px;overflow-wrap:anywhere;text-align:left}
 .item p{line-height:1.5}
 .status{color:#ffce55;font-weight:bold}
 .notice{color:#aaa;font-size:13px;line-height:1.6}
@@ -176,11 +102,7 @@ footer h3{color:#ffb52b}
 .track-fill.done{width:100%;background:#21bb69}
 .reveal{opacity:0;transform:translateY(25px);transition:opacity .7s ease,transform .7s ease}
 .reveal.visible{opacity:1;transform:translateY(0)}
-
-@media(prefers-reduced-motion:reduce){
-*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
-.reveal{opacity:1;transform:none}
-}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
 @media(max-width:600px){
 header{padding:12px 4%}
 .logo{font-size:18px}
@@ -206,7 +128,6 @@ section{padding:28px 4%}
 </head>
 
 <body>
-
 <div id="loader">
 <div class="loader-logo">HASSAN <span>TOP UP</span></div>
 <div class="loader-diamond">💎</div>
@@ -235,7 +156,6 @@ section{padding:28px 4%}
 <section id="membershipSection" class="reveal">
 <h2>👑 FREE FIRE MEMBERSHIP</h2>
 <div class="membership-grid">
-
 <div class="membership-card">
 <div class="membership-top">POPULAR MEMBERSHIP</div>
 <div class="membership-icon">👑</div>
@@ -359,6 +279,14 @@ section{padding:28px 4%}
 <input id="diamondPrice" type="number" placeholder="Price in PKR">
 <button onclick="addPackage()">ADD PACKAGE</button>
 <hr>
+<h3>👑 MANAGE MEMBERSHIP PRICES</h3>
+<label>Weekly Membership Price (PKR)</label>
+<input id="weeklyMembershipPrice" type="number" min="1" step="1" placeholder="400">
+<label>Monthly Membership Price (PKR)</label>
+<input id="monthlyMembershipPrice" type="number" min="1" step="1" placeholder="1700">
+<button onclick="saveMembershipPrices()">SAVE MEMBERSHIP PRICES</button>
+<p class="notice">These prices update the membership cards and order price automatically.</p>
+<hr>
 <h3>📦 MANAGE PACKAGES</h3>
 <div id="managePackages"></div>
 <hr>
@@ -380,12 +308,10 @@ section{padding:28px 4%}
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
-
 import {
 getAuth,signInWithEmailAndPassword,signInAnonymously,
 signOut,onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
-
 import {
 getFirestore,collection,getDocs,getDoc,addDoc,setDoc,
 updateDoc,deleteDoc,doc,serverTimestamp,writeBatch
@@ -410,10 +336,64 @@ const WHATSAPP_NUMBER="923185019561";
 let packages=[];
 let orders=[];
 let selectedMembership=null;
+let membershipPrices={weekly:400,monthly:1700};
 
 function el(id){return document.getElementById(id)}
-
 function hideLoader(){el("loader").classList.add("hide")}
+
+function renderMembershipPrices(){
+  const weekly=Number(membershipPrices.weekly)||400;
+  const monthly=Number(membershipPrices.monthly)||1700;
+  const cards=document.querySelectorAll(".membership-card");
+  if(cards[0]){
+    cards[0].querySelector(".membership-price").textContent="Rs. "+weekly.toLocaleString("en-PK");
+    cards[0].querySelector("button").onclick=()=>chooseMembership("Weekly",weekly);
+  }
+  if(cards[1]){
+    cards[1].querySelector(".membership-price").textContent="Rs. "+monthly.toLocaleString("en-PK");
+    cards[1].querySelector("button").onclick=()=>chooseMembership("Monthly",monthly);
+  }
+  if(el("weeklyMembershipPrice"))el("weeklyMembershipPrice").value=weekly;
+  if(el("monthlyMembershipPrice"))el("monthlyMembershipPrice").value=monthly;
+}
+
+async function loadMembershipPrices(){
+  try{
+    const snap=await getDoc(doc(db,"settings","membershipPrices"));
+    if(snap.exists()){
+      const data=snap.data();
+      membershipPrices={
+        weekly:Number(data.weekly)||400,
+        monthly:Number(data.monthly)||1700
+      };
+    }
+  }catch(error){
+    console.error("Membership prices could not load:",error);
+  }
+  renderMembershipPrices();
+}
+
+window.saveMembershipPrices=async function(){
+  if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID){
+    alert("Please login as admin first.");return;
+  }
+  const weekly=Number(el("weeklyMembershipPrice").value);
+  const monthly=Number(el("monthlyMembershipPrice").value);
+  if(!Number.isFinite(weekly)||weekly<=0||!Number.isFinite(monthly)||monthly<=0){
+    alert("Please enter valid membership prices.");return;
+  }
+  try{
+    await setDoc(doc(db,"settings","membershipPrices"),{
+      weekly,monthly,updatedAt:serverTimestamp()
+    },{merge:true});
+    membershipPrices={weekly,monthly};
+    renderMembershipPrices();
+    alert("Membership prices saved successfully!");
+  }catch(error){
+    console.error(error);
+    alert("Could not save membership prices: "+(error.code||"unknown error"));
+  }
+};
 
 function escapeHTML(value){
 return String(value??"").replace(/[&<>"']/g,c=>({
@@ -435,7 +415,7 @@ observer.unobserve(entry.target);
 }
 });
 },{threshold:.12});
-items.forEach(item=>observer.observe(item));
+  items.forEach(item=>observer.observe(item));
 }
 
 async function ensureCustomerAuth(){
@@ -522,6 +502,7 @@ el("login").classList.add("hidden");
 el("dashboard").classList.remove("hidden");
 loadPackages();
 loadOrders();
+loadMembershipPrices();
 }else{
 el("dashboard").classList.add("hidden");
 }
@@ -817,8 +798,11 @@ el("orderButton").disabled=false;
 });
 
 setupReveal();
-try{await loadPackages()}
-finally{setTimeout(hideLoader,500)}
+try{
+  await Promise.all([loadPackages(),loadMembershipPrices()]);
+}finally{
+  setTimeout(hideLoader,500);
+}
 </script>
 </body>
 </html>
